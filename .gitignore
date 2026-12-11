@@ -1,0 +1,15 @@
+# Godot 4
+.godot/
+*.translation
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS / OS
+.DS_Store
+Thumbs.db
