@@ -11,9 +11,8 @@
 
 ## Pendências conhecidas e próximos passos
 
-1. **Validação visual no F5**: revisar o novo Roderick v3, a subida na calçada, a Oficina e os 4 micro-props recém-entregues.
+1. **Substituir o Roderick e criar a Loren com base humana pronta (prioridade máxima)**: baixar uma base humana low-poly CC0/Quaternius/Mixamo com esqueleto e animações (idle, walk, run), vestir e texturizar no Blender seguindo `docs/refs/roderick_*` e `docs/refs/loren_*` (aposentando o `roderick_3d.glb` de script).
 2. **Polimento fino dos carros**: o Claude sinalizou leve irregularidade no recorte do vidro perto do pilar A e pintura um pouco granulada em `tools/blender/build_vehicles.py`.
-3. **Modelar a Loren (`loren_3d.glb`)**: seguir as referências em `docs/refs/loren_front.png`, `loren_back.png` e `loren_action.png` (óculos, cabelo comprido castanho, jaqueta verde-oliva, frascos azul-ciano no cinto, mochila marrom).
-4. **Criatura/infectado (`enemy_crawler.glb`)**: para colocar na entrada do Mini Mercado (como na referência `scene_04_cidade.png`) e testar combate com o pé-de-cabra.
+3. **Criatura/infectado (`enemy_crawler.glb`)**: também partindo de base humana/criatura rigged para colocar na entrada do Mini Mercado (como na referência `scene_04_cidade.png`) e testar combate com o pé-de-cabra.
 5. **Expansão do bairro e Praça Central**: 2 casas residenciais (`house_a.glb`, `house_b.glb`), chafariz 3D, lixeira de praça, moto e van/carro batido.
 6. **Interiores**: prateleiras, balcão, freezer e bancada de oficina quando abrir a entrada nas lojas.

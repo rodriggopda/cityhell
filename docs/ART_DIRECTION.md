@@ -27,7 +27,7 @@
 4. **Modelagem e Texturização**:
    - **Prédios brasileiros urbanos**: tijolo gasto, reboco manchado de chuva, telhado de zinco ondulado, marquise, portão de rolo, letreiros pixel art legíveis e fios aéreos entre postes.
    - **Veículos anos 90**: Chevrolet Corsa B e Fiat Uno Mille com silhueta curva/característica, caixas de roda recortadas, pintura gasta com sujeira subindo da base e ferrugem.
-   - **Personagens orgânicos (zero estilo cubo/Minecraft)**:
+   - **Personagens humanos (regra obrigatória)**: usar sempre **base humana low-poly pronta com rig e animações** (Quaternius / Mixamo / CC0) e vestir/texturizar no Blender (nunca gerar humanos por script Python de esferas/cubos):
      - **Roderick**: cabelo castanho médio repartido ao meio até a nuca, jaqueta grafite aberta sobre camisa preta, **scanner azul-ciano brilhante no antebraço direito**, calça cargo com joelheiras, mochila cáqui arredondada com duas fivelas, pé-de-cabra na mão direita e lanterna na esquerda.
      - **Loren**: óculos de armação escura, cabelo castanho comprido ondulado, jaqueta verde-oliva aberta sobre camiseta preta, **dois frascos azul-ciano brilhantes no cinto**, calça cargo marrom-escura, botas e mochila marrom.
      - **Traje Ácido (`acid_suit.png`)**: capa amarela suja com capuz, máscara de gás com visor duplo, luvas e botas escuras.

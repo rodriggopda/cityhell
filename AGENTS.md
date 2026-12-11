@@ -11,7 +11,7 @@
 
 - Sempre exportar `.glb` com `export_yup=True` e pivô no chão (`y = 0` no Godot / `z = 0` no Blender).
 - Preservar texturas embutidas nos `.glb`: `dress_glb_materials()` em `scripts/alley_demo.gd` só aplica textura fallback se `albedo_texture == null`, sempre forçando `TEXTURE_FILTER_NEAREST`.
-- Personagens jogáveis devem usar formas orgânicas subdivididas (não cubos) e nós pivôs nomeados `LeftLeg`, `RightLeg`, `LeftArm`, `RightArm` para animação em `scripts/player_3d.gd`.
+- Personagens humanos (Roderick, Loren, NPCs e infectados) devem partir de uma **malha base humana low-poly pronta com rig** (Quaternius, Mixamo ou CC0) vestida e texturizada no Blender, nunca modelados do zero por script Python de esferas/cubos.
 - Sempre manter os scripts geradores em `tools/blender/` atualizados e rodar `Godot --headless --import` após exportar novos `.glb`.
 
 ## Regras de escrita e código
