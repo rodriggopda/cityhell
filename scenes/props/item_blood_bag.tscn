@@ -1,34 +1,10 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://assets/models/items/item_blood_bag.glb" id="1_lr42k"]
-[ext_resource type="Shader" path="res://shaders/hibit_toon.gdshader" id="2_02cjv"]
-[ext_resource type="Texture2D" path="res://assets/textures/items/item_blood_bag.png" id="3_vyj4r"]
 [ext_resource type="Texture2D" path="res://assets/models/items/item_blood_bag_item_blood_bag.png" id="4_ep2jg"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_87bur"]
 radius = 0.45
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0xk4l"]
-render_priority = 0
-shader = ExtResource("2_02cjv")
-shader_parameter/albedo_tex = ExtResource("3_vyj4r")
-shader_parameter/has_albedo_tex = true
-shader_parameter/albedo_color = null
-shader_parameter/use_triplanar = false
-shader_parameter/uv_scale = null
-shader_parameter/emission_color = null
-shader_parameter/has_emission_tex = null
-shader_parameter/emission_energy = null
-shader_parameter/roughness_val = 0.78
-shader_parameter/color_posterize = null
-shader_parameter/shadow_tint = null
-shader_parameter/shadow_strength = null
-shader_parameter/moon_fill_strength = null
-shader_parameter/halftone_strength = null
-shader_parameter/hatch_strength = null
-shader_parameter/rim_strength = null
-shader_parameter/grime_strength = null
-shader_parameter/rust_strength = null
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hnv8n"]
 resource_name = "blood_bag_mat"
@@ -72,7 +48,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_2815w")
 
-[node name="Item_blood_bag" type="Area3D" unique_id=942838296]
+[node name="Item_blood_bag" type="Area3D" unique_id=942838296 groups=["pickup_item"]]
 metadata/item_id = "blood_bag"
 metadata/item_label = "Bolsa de Sangue"
 
@@ -83,5 +59,4 @@ shape = SubResource("SphereShape3D_87bur")
 [node name="Model" type="Node3D" parent="." unique_id=1392672793 instance=ExtResource("1_lr42k")]
 
 [node name="item_blood_bag" type="MeshInstance3D" parent="Model" unique_id=1135000218]
-material_override = SubResource("ShaderMaterial_0xk4l")
 mesh = SubResource("ArrayMesh_dhhul")

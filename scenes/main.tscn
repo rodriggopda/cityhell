@@ -1,9 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://itru0s1qg2fr"]
 
-[ext_resource type="Script" path="res://scripts/alley_demo.gd" id="1"]
+[ext_resource type="Script" uid="uid://crvdu8kt15dn7" path="res://scripts/alley_demo.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/world/city_static.tscn" id="2"]
 
-[node name="Main" type="Control"]
+[node name="Main" type="Control" unique_id=311991202]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,11 +12,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 
-[node name="Viewport" type="SubViewport" parent="."]
-handle_input_locally = true
+[node name="Viewport" type="SubViewport" parent="." unique_id=429553018]
 audio_listener_enable_3d = true
 render_target_update_mode = 4
 
-[node name="World" type="Node3D" parent="Viewport"]
+[node name="World" type="Node3D" parent="Viewport" unique_id=1736095881]
 
-[node name="City" parent="Viewport/World" instance=ExtResource("2")]
+[node name="City" parent="Viewport/World" unique_id=856719189 instance=ExtResource("2")]

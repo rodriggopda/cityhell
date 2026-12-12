@@ -1,34 +1,10 @@
 [gd_scene format=4]
 
 [ext_resource type="PackedScene" path="res://assets/models/items/item_moto_parts.glb" id="1_yxhvv"]
-[ext_resource type="Shader" path="res://shaders/hibit_toon.gdshader" id="2_1y0xo"]
-[ext_resource type="Texture2D" path="res://assets/textures/items/item_moto_parts.png" id="3_06syp"]
 [ext_resource type="Texture2D" path="res://assets/models/items/item_moto_parts_item_moto_parts.png" id="4_b1jxw"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_so3xb"]
 radius = 0.45
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_w8hlh"]
-render_priority = 0
-shader = ExtResource("2_1y0xo")
-shader_parameter/albedo_tex = ExtResource("3_06syp")
-shader_parameter/has_albedo_tex = true
-shader_parameter/albedo_color = null
-shader_parameter/use_triplanar = false
-shader_parameter/uv_scale = null
-shader_parameter/emission_color = null
-shader_parameter/has_emission_tex = null
-shader_parameter/emission_energy = null
-shader_parameter/roughness_val = 0.78
-shader_parameter/color_posterize = null
-shader_parameter/shadow_tint = null
-shader_parameter/shadow_strength = null
-shader_parameter/moon_fill_strength = null
-shader_parameter/halftone_strength = null
-shader_parameter/hatch_strength = null
-shader_parameter/rim_strength = null
-shader_parameter/grime_strength = null
-shader_parameter/rust_strength = null
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5i2p2"]
 resource_name = "moto_parts_mat"
@@ -73,7 +49,7 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_5femr")
 
-[node name="Item_moto_parts" type="Area3D" unique_id=1095810632]
+[node name="Item_moto_parts" type="Area3D" unique_id=1095810632 groups=["pickup_item"]]
 metadata/item_id = "moto_parts"
 metadata/item_label = "Peças da Moto"
 
@@ -84,5 +60,4 @@ shape = SubResource("SphereShape3D_so3xb")
 [node name="Model" type="Node3D" parent="." unique_id=143937514 instance=ExtResource("1_yxhvv")]
 
 [node name="item_moto_parts" type="MeshInstance3D" parent="Model" unique_id=35074450]
-material_override = SubResource("ShaderMaterial_w8hlh")
 mesh = SubResource("ArrayMesh_7op64")

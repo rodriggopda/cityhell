@@ -13,3 +13,6 @@ __pycache__/
 # macOS / OS
 .DS_Store
 Thumbs.db
+
+# APK e saidas de build (gerados, nao versionados)
+build/

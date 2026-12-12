@@ -640,7 +640,8 @@ func build_street_scene(world: Node3D) -> void:
 		day_cycle.skyline_far_mat = _group_material(city, "sky_far") as StandardMaterial3D
 		day_cycle.skyline_win_mat = _group_material(city, "sky_win") as StandardMaterial3D
 
-	# Interiores: fachadas do cenario + letreiros que ficaram no cenario
+	# Interiores: paredes, portas, props e luzes ja estao na cena (City/Interiors); aqui so ligam a logica
+	interiors.scene_root = city
 	var del_ext: Array[Node3D] = [city.get_node("building_delegacia") as Node3D]
 	interiors.register_building("delegacia", "Delegacia (1º DP)", Vector3(-19.0, 0.22, -9.4), Vector3(9.4, 5.0, 6.4), -19.0, 1.9, "hinge", del_ext)
 
@@ -685,12 +686,7 @@ func build_street_scene(world: Node3D) -> void:
 		if acid_ap != null and acid_ap.has_animation("idle"):
 			acid_ap.play("idle")
 
-	# Itens coletaveis da Demo Av. Parana (ItemSpawner: brilho emissivo no Inibidor + coleta com [E])
-	ItemSpawner.spawn(world, "inhibitor", Vector3(-7.0, 0.22, -4.8), 0.35)
-	ItemSpawner.spawn(world, "blood_bag", Vector3(-9.8, 0.22, -4.7), -0.25)
-	ItemSpawner.spawn(world, "bat", Vector3(2.4, 0.22, -4.9), 0.60)
-	ItemSpawner.spawn(world, "crowbar", Vector3(7.4, 0.22, -4.8), -0.40)
-	ItemSpawner.spawn(world, "moto_parts", Vector3(8.5, 0.22, -3.5), 0.25)
+	# Itens coletaveis (pickup_item) ficam na cena da cidade (scenes/world/city_static.tscn)
 
 
 # Coleta (recursiva) dos nos marcados com um grupo persistente dentro de uma raiz
