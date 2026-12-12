@@ -234,13 +234,6 @@ func try_interact_door(player_pos: Vector3) -> bool:
 	return true
 
 
-func is_inside_any(pos: Vector3) -> bool:
-	for b in buildings:
-		if pos.x >= float(b["min_x"]) and pos.x <= float(b["max_x"]) and pos.z >= float(b["min_z"]) and pos.z <= float(b["max_z"]):
-			return true
-	return false
-
-
 func update_state(player_pos: Vector3, camera_pos: Vector3, iso_mode: bool, delta: float) -> void:
 	flicker_time += delta
 	var inside_id := ""

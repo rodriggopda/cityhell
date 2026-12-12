@@ -264,18 +264,6 @@ func add_static_box(parent: Node3D, size: Vector3, pos: Vector3, mat: Material, 
 	return mi
 
 
-func add_curb_ramp(parent: Node3D, pos: Vector3, length_x: float, depth_z: float, tilt_x: float) -> void:
-	var body := StaticBody3D.new()
-	body.position = pos
-	body.rotation.x = tilt_x
-	var col := CollisionShape3D.new()
-	var shape := BoxShape3D.new()
-	shape.size = Vector3(length_x, 0.16, depth_z)
-	col.shape = shape
-	body.add_child(col)
-	parent.add_child(body)
-
-
 func dress_glb_materials(node: Node, tex_path: String, uv_scale: Vector3, tint: Color = Color.WHITE) -> void:
 	var fallback_tex: Texture2D = load(tex_path) if (tex_path != "" and ResourceLoader.exists(tex_path)) else null
 	if node is MeshInstance3D:
@@ -328,68 +316,7 @@ func set_nearest_recursive(node: Node) -> void:
 		set_nearest_recursive(child)
 
 
-func place_character_glb(parent: Node3D, path: String, pos: Vector3, rot_y: float = 0.0, anim_name: String = "idle") -> Node3D:
-	if not ResourceLoader.exists(path):
-		return null
-	var scene: PackedScene = load(path)
-	if scene == null:
-		return null
-	var inst := scene.instantiate() as Node3D
-	inst.position = pos
-	inst.rotation.y = rot_y
-	set_nearest_recursive(inst)
-	parent.add_child(inst)
-	var ap := inst.find_child("AnimationPlayer", true, false) as AnimationPlayer
-	if ap != null and ap.has_animation(anim_name):
-		ap.play(anim_name)
-	var body := StaticBody3D.new()
-	body.position = pos + Vector3(0.0, 0.88, 0.0)
-	var col := CollisionShape3D.new()
-	var cap := CapsuleShape3D.new()
-	cap.radius = 0.30
-	cap.height = 1.75
-	col.shape = cap
-	body.add_child(col)
-	parent.add_child(body)
-	return inst
-
-
 ## Pessoa que o jogador pode carregar (grupo carryable_npc). mode: "corpse" deitado (animacao death parada no fim) ou "injured" de pe.
-func place_carryable_npc(parent: Node3D, path: String, pos: Vector3, rot_y: float, label: String, mode: String, tint: Color = Color.WHITE) -> StaticBody3D:
-	if not ResourceLoader.exists(path):
-		return null
-	var npc := StaticBody3D.new()
-	npc.position = pos
-	npc.rotation.y = rot_y
-	npc.set_meta("npc_label", label)
-	npc.set_meta("carry_mode", mode)
-	npc.add_to_group("carryable_npc")
-	var inst := (load(path) as PackedScene).instantiate() as Node3D
-	inst.rotation.y = PI # o glb olha para +Z e o jogo usa -Z como frente
-	set_nearest_recursive(inst)
-	tint_materials(inst, tint)
-	npc.add_child(inst)
-	var col := CollisionShape3D.new()
-	var shape := BoxShape3D.new()
-	var ap := inst.find_child("AnimationPlayer", true, false) as AnimationPlayer
-	if mode == "corpse":
-		shape.size = Vector3(0.7, 0.3, 1.9)
-		col.position = Vector3(0.0, 0.15, 0.55)
-		if ap != null:
-			ap.play("death")
-			ap.seek(ap.get_animation("death").length, true)
-			ap.pause()
-	else:
-		shape.size = Vector3(0.6, 1.75, 0.6)
-		col.position = Vector3(0.0, 0.88, 0.0)
-		if ap != null:
-			ap.play("idle")
-	col.shape = shape
-	npc.add_child(col)
-	parent.add_child(npc)
-	return npc
-
-
 func tint_materials(node: Node, tint: Color) -> void:
 	if tint != Color.WHITE and node is MeshInstance3D:
 		var mi := node as MeshInstance3D
@@ -452,27 +379,6 @@ func place_pack_vehicle(parent: Node3D, id: String, pos: Vector3, rot_y: float, 
 	return body
 
 
-func place_vehicle(parent: Node3D, path: String, pos: Vector3, rot_y: float, col_size: Vector3, hp: float, debris_col: Color) -> bool:
-	var body := StaticBody3D.new()
-	body.position = pos + Vector3(0.0, col_size.y * 0.5, 0.0)
-	body.rotation.y = rot_y
-	parent.add_child(body)
-	var inst := place_glb_node(body, path, Vector3(0.0, -col_size.y * 0.5, 0.0))
-	if inst == null:
-		body.queue_free()
-		return false
-	clamp_vehicle_materials(inst)
-	var col := CollisionShape3D.new()
-	var shape := BoxShape3D.new()
-	shape.size = col_size
-	col.shape = shape
-	body.add_child(col)
-	PropDamage.setup(body, hp, "metal", debris_col, 8, "vehicle")
-	body.set_meta("smoke_local", Vector3(col_size.x * 0.3, 0.2, 0.0)) # capo: o farol fica em +X no modelo
-	return true
-
-
-# Carros claros com albedo ~70% e rugosidade alta para nao estourar sob os postes
 func clamp_vehicle_materials(node: Node) -> void:
 	if node is MeshInstance3D:
 		var mi := node as MeshInstance3D
@@ -551,29 +457,6 @@ func add_movable_box_prop(parent: Node3D, pos: Vector3, size: Vector3, mass_val:
 	rb.add_child(mi)
 	parent.add_child(rb)
 	return rb
-
-
-func add_sign(parent: Node3D, tex_path: String, size: Vector2, pos: Vector3, emit_col: Color, energy: float = 1.4) -> MeshInstance3D:
-	if not ResourceLoader.exists(tex_path):
-		return null
-	add_hum(parent, pos + Vector3(0.0, 0.0, 0.4))
-	var tex: Texture2D = load(tex_path)
-	var m := StandardMaterial3D.new()
-	m.albedo_texture = tex
-	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	m.emission_enabled = true
-	m.emission_texture = tex
-	m.emission = emit_col
-	m.emission_energy_multiplier = energy
-	m.roughness = 0.45
-	var mi := MeshInstance3D.new()
-	var quad := QuadMesh.new()
-	quad.size = size
-	mi.mesh = quad
-	mi.material_override = m
-	mi.position = pos
-	parent.add_child(mi)
-	return mi
 
 
 func build_ambient_audio() -> void:
@@ -720,40 +603,6 @@ func _find_mesh_near(root: Node, pos: Vector3) -> Node3D:
 	return best
 
 
-func build_skyline_backdrop(world: Node3D) -> void:
-	var mat_mid := unlit_flat_mat(Color(0.08, 0.15, 0.28))
-	var mat_far := unlit_flat_mat(Color(0.13, 0.26, 0.42))
-	var mat_win := emissive_mat(Color(1.0, 0.78, 0.38), 1.4)
-	if day_cycle != null:
-		day_cycle.skyline_mid_mat = mat_mid
-		day_cycle.skyline_far_mat = mat_far
-		day_cycle.skyline_win_mat = mat_win
-	var mid_towers := [
-		Vector4(-22.0, 11.0, -24.0, 5.5),
-		Vector4(-14.0, 14.5, -26.0, 6.2),
-		Vector4(-5.0, 12.0, -25.0, 5.2),
-		Vector4(4.5, 16.0, -27.0, 6.8),
-		Vector4(14.5, 13.0, -25.0, 5.8),
-		Vector4(23.0, 10.5, -24.0, 5.4),
-	]
-	for t in mid_towers:
-		add_static_box(world, Vector3(t.w, t.y, 4.0), Vector3(t.x, t.y * 0.5 - 0.5, t.z), mat_mid, false)
-		for wy in range(3, int(t.y) - 1, 3):
-			for wx in [-1.2, 0.0, 1.2]:
-				if int(abs(t.x) + wy * 3 + wx * 5) % 3 == 0:
-					add_static_box(world, Vector3(0.45, 0.55, 0.08), Vector3(t.x + wx, float(wy), t.z + 2.04), mat_win, false)
-	var far_towers := [
-		Vector4(-28.0, 19.0, -40.0, 8.0),
-		Vector4(-17.0, 23.0, -42.0, 7.5),
-		Vector4(-6.0, 20.5, -41.0, 9.0),
-		Vector4(7.0, 25.0, -43.0, 8.2),
-		Vector4(19.0, 21.0, -41.0, 7.8),
-		Vector4(29.0, 18.0, -40.0, 7.2),
-	]
-	for f in far_towers:
-		add_static_box(world, Vector3(f.w, f.y, 4.5), Vector3(f.x, f.y * 0.5 - 0.5, f.z), mat_far, false)
-
-
 func add_wire_span(parent: Node3D, a: Vector3, b: Vector3, sag: float, mat: Material) -> void:
 	var segs := 8
 	for i in range(segs):
@@ -773,22 +622,6 @@ func add_wire_span(parent: Node3D, a: Vector3, b: Vector3, sag: float, mat: Mate
 		mi.look_at(p1, Vector3.UP)
 
 
-func add_car(parent: Node3D, pos: Vector3, body_col: Color) -> void:
-	var car := Node3D.new()
-	car.position = pos
-	parent.add_child(car)
-	var m_body := pixel_mat("", Vector3.ONE, 0.55, 0.15, body_col)
-	var m_glass := pixel_mat("", Vector3.ONE, 0.15, 0.3, Color(0.16, 0.22, 0.26))
-	var m_wheel := pixel_mat("", Vector3.ONE, 0.9, 0.0, Color(0.10, 0.10, 0.12))
-	add_static_box(car, Vector3(3.6, 0.78, 1.65), Vector3(0.0, 0.62, 0.0), m_body, true)
-	add_static_box(car, Vector3(2.0, 0.62, 1.48), Vector3(0.2, 1.28, 0.0), m_body, false)
-	add_static_box(car, Vector3(2.06, 0.46, 1.32), Vector3(0.2, 1.28, 0.0), m_glass, false)
-	for wx in [-1.15, 1.15]:
-		for wz in [-0.78, 0.78]:
-			add_static_box(car, Vector3(0.55, 0.55, 0.26), Vector3(wx, 0.28, wz), m_wheel, false)
-
-
-# Folhagem: nome do no ou de algum ancestral indica copa (usado no recorte de paredes)
 func is_foliage_node(node: Node) -> bool:
 	var n: Node = node
 	while n != null:
