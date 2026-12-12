@@ -1,0 +1,173 @@
+{
+ "versao": 1,
+ "fonte": "leitura de assets/concepts/north-town.jpeg por Claude",
+ "unidade": "m",
+ "origem": "centro do miolo comercial (0,0), X leste, Z sul, quarteiroes alinhados aos eixos do mapa isometrico",
+ "escala": "0.75 m por unidade de grade do desenho",
+ "ilha_central_poligono": [
+  [
+   -450,
+   -452
+  ],
+  [
+   13,
+   -452
+  ],
+  [
+   135,
+   -330
+  ],
+  [
+   149,
+   -215
+  ],
+  [
+   221,
+   -75
+  ],
+  [
+   247,
+   78
+  ],
+  [
+   229,
+   194
+  ],
+  [
+   103,
+   238
+  ],
+  [
+   -46,
+   241
+  ],
+  [
+   -146,
+   226
+  ],
+  [
+   -298,
+   167
+  ],
+  [
+   -372,
+   177
+  ],
+  [
+   -402,
+   4
+  ],
+  [
+   -412,
+   -149
+  ]
+ ],
+ "elementos": {
+  "highway": {
+   "pts": [
+    [
+     -433,
+     -330
+    ],
+    [
+     188,
+     -319
+    ]
+   ],
+   "w": 16
+  },
+  "stadium": {
+   "c": [
+    -9,
+    -186
+   ],
+   "size": [
+    115,
+    115
+   ]
+  },
+  "parking": {
+   "c": [
+    135,
+    -135
+   ],
+   "size": [
+    85,
+    65
+   ]
+  },
+  "community": {
+   "c": [
+    -3,
+    -404
+   ],
+   "size": [
+    110,
+    70
+   ]
+  },
+  "ne_strip": {
+   "c": [
+    -236,
+    -406
+   ],
+   "size": [
+    160,
+    70
+   ]
+  },
+  "residential_w": {
+   "c": [
+    -274,
+    -27
+   ],
+   "size": [
+    292,
+    395
+   ]
+  },
+  "downtown": {
+   "c": [
+    0,
+    90
+   ],
+   "size": [
+    500,
+    440
+   ]
+  },
+  "bridge_w": {
+   "a": [
+    -33,
+    229
+   ],
+   "b": [
+    -66,
+    407
+   ],
+   "w": 12
+  },
+  "bridge_e": {
+   "a": [
+    194,
+    67
+   ],
+   "b": [
+    335,
+    55
+   ],
+   "w": 10
+  },
+  "bridge_hwy": {
+   "a": [
+    188,
+    -319
+   ],
+   "b": [
+    290,
+    -304
+   ],
+   "w": 16
+  }
+ }
+}

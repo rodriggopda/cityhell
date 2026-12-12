@@ -1,0 +1,45 @@
+{
+  "modelo": "mini_mercado",
+  "unidade": "m",
+  "caixas": [
+    {
+      "nome": "corpo",
+      "centro": [
+        0.0,
+        3.8,
+        0.0
+      ],
+      "tamanho": [
+        10,
+        7.6,
+        8
+      ]
+    },
+    {
+      "nome": "caixa_dagua",
+      "centro": [
+        -2.7,
+        7.95,
+        -1.9
+      ],
+      "tamanho": [
+        1.4,
+        1.9000000000000004,
+        1.4000000000000001
+      ]
+    },
+    {
+      "nome": "ar_condicionado",
+      "centro": [
+        2.2,
+        7.4,
+        0.95
+      ],
+      "tamanho": [
+        1.6,
+        0.7999999999999998,
+        1.1
+      ]
+    }
+  ]
+}

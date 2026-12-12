@@ -1,0 +1,43 @@
+{
+  "versao": 2,
+  "ilha": "Central",
+  "descricao": "Disposicao da ilha Central de Northtown, conforme assets/concepts/north-town.jpeg. Versao 2: geometria copiada da leitura do Claude (docs/northtown/ilha_central_leitura_claude.json), que corrigiu a versao 1. Os prediios sao posicoes indicativas: o gerador escolhe o lote do tipo certo.",
+  "unidade": "m",
+  "origem": "centro do miolo comercial (0, 0). X cresce para leste, Z cresce para sul (mesma orientacao do Godot).",
+  "referencias": {
+    "conceito_mapa": "assets/concepts/north-town.jpeg",
+    "conceito_predios": "assets/concepts/build-models.jpeg",
+    "plano": "docs/NORTHTOWN.md",
+    "leitura": "docs/northtown/ilha_central_leitura_claude.json"
+  },
+  "contorno_ilha": {
+    "pontos": [[-450, -452], [13, -452], [135, -330], [149, -215], [221, -75], [247, 78], [229, 194], [103, 238], [-46, 241], [-146, 226], [-298, 167], [-372, 177], [-402, 4], [-412, -149]]
+  },
+  "zonas": [
+    {"id": "miolo_comercial", "nome": "Miolo comercial e predios altos", "tipo": "quarteirao_urbano", "centro": [0, 90], "tamanho": [500, 440], "rotacao_graus": 0, "status": "lotes do gerador"},
+    {"id": "praca_central", "nome": "Praca Central", "tipo": "praca", "centro": [0, 0], "tamanho": [90, 70], "rotacao_graus": 0, "status": "provisorio: posicao assumida, a leitura nao marca a praca"},
+    {"id": "bairro_residencial_oeste", "nome": "Bairro residencial oeste", "tipo": "bairro_residencial", "centro": [-274, -27], "tamanho": [292, 395], "rotacao_graus": 0, "status": "lotes do gerador; sobrado entra aqui"},
+    {"id": "estadio", "nome": "Estadio", "tipo": "estadio", "centro": [-9, -186], "tamanho": [115, 115], "rotacao_graus": 0, "status": "provisorio, forma simples"},
+    {"id": "estacionamento_estadio", "nome": "Estacionamento do estadio", "tipo": "estacionamento", "centro": [135, -135], "tamanho": [85, 65], "rotacao_graus": 0, "status": "provisorio, forma simples"},
+    {"id": "comunidade_estadio", "nome": "Comunidade do estadio", "tipo": "abrigos", "centro": [-3, -404], "tamanho": [110, 70], "rotacao_graus": 0, "status": "props do Claude e BigBig"},
+    {"id": "faixa_casas_nordeste", "nome": "Faixa de casas ao norte da rodovia", "tipo": "bairro_residencial", "centro": [-236, -406], "tamanho": [160, 70], "rotacao_graus": 0, "status": "lotes do gerador"}
+  ],
+  "predios": [
+    {"id": "mini_mercado", "nome": "Mini Mercado", "modelo": "assets/models/northtown/mini_mercado.glb", "tamanho": [10.3, 8.33], "posicao_indicativa": "miolo comercial, perto da praca", "fachada": "+Z", "status_modelo": "pronto, falta interior", "colisao": "assets/models/northtown/mini_mercado_colisao.json"},
+    {"id": "farmacia_central", "nome": "Farmacia Central e Clinica", "modelo": "assets/models/northtown/farmacia_central.glb", "tamanho": [10.6, 8.75], "posicao_indicativa": "miolo comercial, esquina", "fachada": "+Z", "status_modelo": "pronto, falta interior", "colisao": "assets/models/northtown/farmacia_central_colisao.json"},
+    {"id": "predio_apartamentos", "nome": "Predio residencial de apartamentos", "modelo": "assets/models/northtown/predio_apartamentos.glb (planejado)", "tamanho": [10, 9], "posicao_indicativa": "miolo comercial", "fachada": "+Z", "status_modelo": "em producao"},
+    {"id": "sobrado_popular", "nome": "Sobrado popular de bairro", "modelo": "assets/models/northtown/sobrado_popular.glb (planejado)", "tamanho": [8, 7], "posicao_indicativa": "bairro residencial oeste", "fachada": "+Z", "status_modelo": "pendente"}
+  ],
+  "pontes": [
+    {"id": "rodovia_interestadual", "nome": "Rodovia interestadual", "pontos": [[-433, -330], [188, -319]], "largura": 16, "obs": "atravessa o norte da ilha"},
+    {"id": "ponte_longa_rodovia", "nome": "Ponte longa da rodovia para a ilha Leste", "pontos": [[188, -319], [290, -304]], "largura": 16},
+    {"id": "ponte_pendente_oeste", "nome": "Ponte pendente para a ilha Oeste", "pontos": [[-33, 229], [-66, 407]], "largura": 12},
+    {"id": "ponte_curta_leste", "nome": "Ponte curta para as docas da ilha Leste", "pontos": [[194, 67], [335, 55]], "largura": 10}
+  ],
+  "pendencias": [
+    "Predio de apartamentos e sobrado ainda nao estao modelados: as posicoes sao indicativas.",
+    "Estadio, estacionamento, comunidade, faixa de casas, praca e vias sao formas provisorias.",
+    "A praca central em (0, 0) foi assumida; a leitura do Claude nao a marca.",
+    "Versao 1 descartada: estava fora da prancha em 6 pontos apontados pelo Claude."
+  ]
+}

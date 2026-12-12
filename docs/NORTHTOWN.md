@@ -43,6 +43,36 @@ Documento de partida do mundo jogável de **Northtown**, a cidade do CITY HELL. 
 
 Escala: 1 unidade = 1 m. Origem na Praça Central. Estimativa inicial: ilha Central cerca de 700 x 600 m, Oeste e Leste cerca de 450 x 450 m cada, rio entre 60 e 120 m.
 
+## Escala e densidade (decisão do Rodrigo)
+
+- Mapa todo com cerca de 2 km por 2 km (a água entra na conta). Prédios, ruas e quarteirões ficam do tamanho de hoje: 1 unidade = 1 m, quarteirão de cerca de 62 m por 34 m, rua de cerca de 12 m.
+- O desenho do conceito vale cerca de 1,42 m por quadradinho. A Ilha Central fica com cerca de 1,6 km por 1,3 km.
+- Como os prédios não crescem, o mapa ganha mais quarteirões do que o desenho mostra: cada quarteirão do desenho vira uns 4 quarteirões de hoje.
+- Os nomes das ilhas seguem o desenho. No chão real, a Ilha Oeste fica ao sul da Central e a Ilha Leste fica a leste.
+- Cada prédio de comércio tem interior explorável. Os interiores são do BigBig.
+- Atenção: as posições do `docs/northtown/ilha_central_disposicao.json` estão na escala antiga (0,75 m por quadradinho). Multiplique por 1,9 para o mapa de 2 km.
+
+## Onde paramos e o que fazer agora (é exatamente isto)
+
+**Pronto (fase 1, parte do mapa):**
+- `tools/maps/northtown_coast.py` lê `assets/concepts/north-town.jpeg` e grava o contorno das 3 ilhas em `assets/data/northtown_coast.json`.
+- `tools/maps/build_northtown.py` lê esse contorno e grava `assets/data/northtown_map.json` (ilhas, ruas, pontes, quarteirões, lotes) e a planta `docs/maps/northtown_jogo.png`.
+- Resultado: mapa de 2 km, 309 quarteirões (293 na Ilha Central e 16 industriais na Leste), cerca de 3.000 lotes, 3 pontes (rodovia 196 m, Oeste 280 m, Leste 268 m), estádio e estacionamento reservados, Mini Mercado e Farmácia Central do BigBig já usados nos lotes do centro.
+- Origem do jogo na Praça Central. `x` para leste, `z` para o sul.
+
+**Falta, nesta ordem:**
+1. Criar `scripts/worlds/northtown_world.gd` e `scenes/worlds/northtown.tscn`, copiando e adaptando o mundo antigo da branch `backup/cidade-x-experimentos` (`git show backup/cidade-x-experimentos:scripts/worlds/cidade_x_world.gd`). Trocar o chão plano por terra nos polígonos das ilhas e água em volta. Desenhar as 3 pontes. Colocar estádio e estacionamento provisórios.
+2. Manter toda a guarda da estética acima. Conferir com Godot em modo headless (zero erro) e com capturas de janela com FX ligado, comparando uma rua noturna com a da Cidade X.
+3. Deixar o mapa mais vivo e menos reto: avenidas largas, curvas, parques maiores. Hoje a grade é uniforme.
+4. Ilha Leste: docas, contêineres, guindastes, navio, fábrica, trilho e local da queda (fase 2). Hoje só tem os quarteirões industriais.
+5. Ilha Oeste com relevo (fase 4). Hoje está vazia.
+6. Ligar as entradas dos interiores do BigBig nos prédios de comércio (padrão de `scripts/building_interiors.gd`).
+7. Elenco e população (fase 6) depende do Rodrigo.
+
+**Como regerar o mapa:** `python3 tools/maps/northtown_coast.py` e depois `python3 tools/maps/build_northtown.py`. O desenho só entra pelo contorno. Tudo o mais vem das regras do gerador.
+
+**Escala para o BigBig:** as posições do `docs/northtown/ilha_central_disposicao.json` estão na escala antiga. Para o mapa de 2 km, multiplicar por 1,9. O que vale agora é o `northtown_map.json`.
+
 ## Estado do repositório (importante)
 
 - O mundo experimental da Cidade X (cena, script do mundo, setores baked, depuração) foi **arquivado** no ramo `backup/cidade-x-experimentos`. O ramo ativo `etapa1-mundo-editavel` não tem esses arquivos.
