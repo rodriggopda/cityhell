@@ -4,7 +4,7 @@ import random
 from mathutils import Vector
 from pathlib import Path
 
-ROOT = Path('/Users/rodrigo/.gemini/antigravity/scratch/city-hell-3d-pixel')
+ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'assets' / 'models'
 random.seed(43)
 
@@ -111,43 +111,44 @@ def export_model(filename):
 
 def build_tree():
     clear_scene()
-    concrete = material('wet weathered concrete', (0.27, 0.30, 0.28))
-    concrete_lit = material('concrete edge', (0.37, 0.39, 0.35))
-    soil = material('dark damp soil', (0.12, 0.13, 0.10))
-    bark = material('sibipiruna bark', (0.19, 0.14, 0.10))
-    bark_lit = material('bark ridges', (0.30, 0.22, 0.14))
-    greens = [material('olive foliage %d' % i, c) for i, c in enumerate(((0.15, 0.20, 0.11), (0.22, 0.27, 0.13), (0.29, 0.32, 0.15)))]
-    yellow = material('subtle burnt yellow flowers', (0.53, 0.39, 0.13))
-    cube('square concrete planter', (0, 0, 0.14), (1.25, 1.25, 0.28), concrete, 0.035)
-    cube('planter top rim', (0, 0, 0.30), (1.29, 1.29, 0.06), concrete_lit, 0.025)
-    cube('soil surface', (0, 0, 0.34), (1.13, 1.13, 0.035), soil, 0.01)
-    # Low polygon trunk with a slight lean and visible root flares.
-    cylinder_between('main trunk lower', (0, 0, .34), (.02, -.01, 1.35), .19, bark, 8, .15)
-    cylinder_between('main trunk middle', (.02, -.01, 1.30), (.10, .02, 2.35), .15, bark, 8, .11)
-    cylinder_between('main trunk crown', (.10, .02, 2.30), (.04, .02, 3.15), .11, bark, 7, .08)
+    soil = material('rain dark tree pit soil', (0.12, 0.13, 0.10))
+    bark = material('wet sibipiruna bark', (0.16, 0.105, 0.065))
+    bark_lit = material('warm bark ridges', (0.27, 0.18, 0.10))
+    greens = [material('canopy olive %d' % i, c) for i, c in enumerate(((0.045, 0.09, 0.035), (0.075, 0.14, 0.045), (0.12, 0.18, 0.055), (0.18, 0.21, 0.07)))]
+    yellow = material('muted yellow green leaves', (0.22, 0.21, 0.055))
+    # Open sidewalk tree pit with exposed roots, as in the city reference.
+    cube('dark soil tree pit', (0, 0, 0.012), (1.05, 1.05, 0.024), soil, 0.025)
+    cylinder_between('trunk lower', (0, 0, .02), (.01, -.01, .68), .105, bark, 9, .075)
+    cylinder_between('trunk upper', (.01, -.01, .64), (.06, .02, 1.02), .075, bark_lit, 8, .045)
     for i, angle in enumerate((0, math.pi / 2, math.pi, math.pi * 1.5)):
         dx, dy = math.cos(angle), math.sin(angle)
-        cylinder_between('root flare %d' % i, (.0, .0, .38), (dx * .42, dy * .42, .32), .09, bark, 6, .025)
-    # Three large split branches, plus short forks into the crown.
-    branch_tips = [(-.78, -.10, 3.72), (.08, -.68, 3.84), (.76, .02, 3.75)]
-    branch_starts = [(.05, .02, 2.36), (.08, .02, 2.58), (.10, .02, 2.48)]
-    for i, (start, tip) in enumerate(zip(branch_starts, branch_tips)):
-        cylinder_between('main branch %d' % i, start, tip, .085, bark, 7, .035)
-        fork = (tip[0] + (-.25 if i == 0 else .25), tip[1] + .12, tip[2] + .36)
-        cylinder_between('fork %d' % i, (tip[0] * .72 + start[0] * .28, tip[1] * .72 + start[1] * .28, tip[2] - .25), fork, .045, bark_lit, 6, .018)
-    # Ten irregular ico-sphere leaf masses, deliberately organic rather than blocky.
-    crowns = [
-        (-.77, -.10, 3.55, (.58, .58, .53)), (-.37, -.42, 3.88, (.62, .55, .54)),
-        (.22, -.48, 3.82, (.62, .58, .57)), (.74, -.15, 3.57, (.56, .60, .52)),
-        (-.70, .40, 3.78, (.60, .56, .54)), (-.18, .42, 4.08, (.63, .58, .56)),
-        (.42, .42, 3.88, (.60, .58, .54)), (.02, -.06, 4.28, (.65, .61, .54)),
-        (-.45, .02, 3.39, (.55, .54, .49)), (.53, -.05, 3.43, (.55, .55, .48)),
-    ]
-    for i, (x, y, z, scale) in enumerate(crowns):
-        ico('leaf cluster %02d' % i, (x, y, z), scale, greens[i % 3], .14, 2)
-    # A few tiny warm flecks, sparse and integrated into the canopy.
-    for i, (x, y, z) in enumerate(((-.71, -.48, 3.80), (.31, -.88, 3.96), (.86, .12, 3.81), (-.13, .72, 4.08), (.49, .57, 4.19))):
-        ico('burnt yellow leaf fleck %d' % i, (x, y, z), (.10, .08, .07), yellow, .08, 1)
+        cylinder_between('exposed root %d' % i, (.0, .0, .10), (dx * .45, dy * .45, .035), .052, bark, 7, .012)
+    # Low, wide branches support an irregular umbrella crown, not a ball.
+    branches = [((-0.02, 0, .70), (-.60, -.04, 1.20)), ((.01, 0, .77), (.05, -.48, 1.30)),
+                ((.02, .01, .74), (.61, .03, 1.18)), ((.04, .02, .80), (.05, .51, 1.34)),
+                ((.03, .01, .88), (-.30, .08, 1.42))]
+    for i, (start, tip) in enumerate(branches):
+        cylinder_between('spreading crown branch %d' % i, start, tip, .052, bark, 7, .018)
+        fork = (tip[0] * 1.18, tip[1] * 1.18, tip[2] + .12)
+        cylinder_between('branch fork %d' % i, tip, fork, .026, bark_lit, 6, .009)
+    # Several overlapping, flattened foliage pads create the layered silhouette
+    # and visible gaps seen in the concept image.
+    pads = [(-.58, -.04, 1.30, (.38, .32, .22)), (-.36, -.32, 1.43, (.37, .31, .21)),
+            (.05, -.42, 1.42, (.38, .32, .21)), (.48, -.28, 1.35, (.35, .33, .22)),
+            (.60, .08, 1.34, (.34, .32, .22)), (.35, .37, 1.46, (.37, .32, .21)),
+            (-.12, .40, 1.49, (.38, .32, .22)), (-.52, .32, 1.39, (.34, .31, .21)),
+            (-.18, -.02, 1.57, (.38, .34, .21)), (.24, .02, 1.55, (.38, .33, .20)),
+            (-.72, -.02, 1.18, (.26, .28, .18)), (.75, .08, 1.19, (.25, .28, .18))]
+    for i, (x, y, z, scale) in enumerate(pads):
+        ico('layered foliage pad %02d' % i, (x, y, z), scale, greens[(i * 3 + i // 3) % len(greens)], .18, 2)
+    # Pixel readable highlights are scattered in small clumps, with gaps left dark.
+    for i in range(24):
+        angle = random.uniform(0, math.tau)
+        radius = random.uniform(.18, .78)
+        x, y = math.cos(angle) * radius, math.sin(angle) * radius * .78
+        z = random.uniform(1.26, 1.66)
+        leafmat = yellow if i % 6 == 0 else greens[(i + 1) % len(greens)]
+        ico('small leaf highlight %02d' % i, (x, y, z), (random.uniform(.045, .075), .055, .045), leafmat, .18, 1)
     export_model('tree_sibipiruna.glb')
 
 

@@ -1,40 +1,51 @@
-# Direção de Arte - CITY HELL (3D Hi-Bit Pixel Art)
+# Direção de Arte - CITY HELL (Técnica Valheim + Concept Hi-Bit)
 
 ## Visão Geral
 
-**CITY HELL** é um jogo de sobrevivência urbana ambientado em uma cidade brasileira chuvosa, decadente e sombria (anos 90/2000), renderizado em **3D hi-bit pixel art em tempo real** no **Godot 4.7 (Forward Plus)**.
+**CITY HELL** usa a **técnica de render do Valheim** combinada com a **direção de arte do concept da rua do mercadinho** (`docs/refs/scene_04_cidade.png`): assets 3D low-poly com texturas pixeladas pintadas no estilo hi-bit, iluminação moderna em resolução cheia e noite urbana brasileira chuvosa no **Godot 4.8 (Forward Plus)**.
 
-- **Referência principal de cena**: `docs/refs/scene_04_cidade.png`
-- **Referências de personagens**: `docs/refs/roderick_front.png`, `roderick_back.png`, `roderick_action.png`, `loren_front.png`, `loren_back.png`, `loren_action.png`, `acid_suit.png`
+- **Referência principal de cena e atmosfera**: `docs/refs/scene_04_cidade.png`
+- **Referências de personagens**: `docs/refs/roderick_front.png`, `roderick_back.png`, `roderick_action.png`, `roderick_3d_apose.jpg`, `loren_front.png`, `loren_back.png`, `loren_action.png`, `loren_3d_apose.jpg`, `crawler_3d_apose.jpg`, `acid_suit.png`
+- **Referências 3D de veículos**: `docs/refs/corsa_3d_ref.jpg`, `uno_3d_ref.jpg`, `moto_3d_ref.jpg`
 
 ## Pilares Visuais (não negociáveis)
 
-1. **Pixel Art Hi-Bit em 3D Real**:
-   - Renderização interna em `SubViewport` **640x360** (`stretch_shrink = 2` sobre `1280x720`) com filtro `TEXTURE_FILTER_NEAREST` em toda a cadeia.
-   - Contorno 3D sutil e escuro de **1 px por profundidade** (`shaders/pixel_outline_3d.gdshader`), **sem linhas brancas** nas quinas.
-   - Pós-processamento leve (`shaders/pixel_post.gdshader`): dithering Bayer 4x4 discreto, quantização suave (`32` níveis) e vinheta leve.
+1. **Render em Resolução Cheia (Técnica Valheim)**:
+   - O "pixelado" mora **apenas nas texturas**, nunca em downscale de tela. Ficam de fora: render em `640x360`, snap de câmera e rotação travada em 4 ângulos fixos.
+   - **Densidade de texel uniforme**: **`64 px por metro`** em tudo (cenário, props e personagens; ex.: texturas `128x128` com `uv_scale = 0.5`).
+   - **Filtro `Nearest Mipmap` obrigatório**: todos os materiais 3D usam `filter_nearest_mipmap` e todas as texturas importam com `mipmaps/generate=true` para manter os pixels nítidos de perto sem cintilação à distância.
+   - **Pintura hi-bit**: gradientes suaves dentro das formas, luz e sombra levemente pintadas na própria textura, paleta limitada e levemente dessaturada (a cor final vem do color grading), quase sem dithering. Desgaste em tudo: sujeira, musgo, manchas, rachaduras e pichação.
+   - **Materiais claros com controle**: carros brancos e paredes claras com albedo em torno de **70%** e rugosidade alta (`>= 0.76`) para não estourarem sob os postes.
+   - **Vegetação em cartões**: grama e folhas como planos com textura recortada (alpha pixelado), nunca geometria densa.
+   - **Contorno sutil**: pós-processamento por profundidade e normal (`shaders/pixel_outline_3d.gdshader`) escurecendo levemente as silhuetas em resolução cheia.
 
-2. **Alternância Livre de Câmera (`C`)**:
-   - **Isométrica 2:1 ortográfica** (padrão de abertura): leitura tática da rua, prédios, carros e cone da lanterna apontando para o mouse.
-   - **3ª Pessoa Livre perspectiva**: imersão atrás do ombro com captura automática do mouse (`ESC` solta).
-   - Sem câmeras fixas.
+2. **Iluminação Moderna e Noite Urbana Brasileira (`WorldEnvironment`)**:
+   - **Lua**: `DirectionalLight3D` fraca azul-acinzentada com sombra; ambiente **azul escuro** (nunca preto), mantendo personagem e silhuetas sempre legíveis.
+   - **Luzes quentes**: `OmniLight3D` âmbar nos postes e dentro das lojas, `SpotLight3D` com sombra presa na mão da lanterna e letreiros emissivos controlados.
+   - **Atmosfera Valheim**: **névoa volumétrica leve** pegando a luz dos postes sem achatar profundidade, **SSAO** para assentar objetos no chão, **SSR** para reflexos nas poças e asfalto molhado (`shaders/wet_asphalt.gdshader`), **glow (bloom)** moderado e **tonemap ACES** com exposição controlada.
+   - **Color grading**: sombras puxadas para azul/teal e luzes para âmbar (`shaders/pixel_post.gdshader`).
+   - **Chuva**: partículas finas em leve diagonal, alpha baixo e respingos no chão (`shaders/hd_atmosphere.gdshader` + `wet_asphalt.gdshader`).
 
-3. **Paleta e Atmosfera**:
-   - **Base fria e chuvosa**: céu azul-ardósia profundo, luz direcional fria moderada, neblina leve (`fog_density = 0.014`) e **SSAO** para ancorar carros, postes e personagens no chão.
-   - **Pontos quentes de contraste**: postes de luz de sódio âmbar/laranja refletindo nas poças orgânicas do asfalto molhado (`shaders/wet_asphalt.gdshader`), vitrine fria azul-ciano na Farmácia e luz quente acolhedora no Mini Mercado e na Oficina.
-   - **Nada branco estourado**: limitar emissões (`<= 0.55` em letreiros) e evitar pinturas muito claras sem sujeira ou desgaste.
+3. **Câmera Livre (Isométrica Próxima + 3ª Pessoa)**:
+   - **Isométrica próxima (`camera.size ~ 8.4`)**: o personagem é o protagonista do quadro, sem câmera alta estilo maquete.
+   - **Rotação livre em torno do personagem** (mouse direito/meio, `Q`/`R`, `RS` no controle), mantendo a **inclinação vertical fixa (`-30°`)** na isométrica.
+   - **3ª Pessoa (`C`)**: segunda opção de exploração, fluida e sem tremido.
+   - **Oclusão estilo Project Zomboid**: paredes e copas de árvore que tapam o personagem ganham recorte automático perto dele (`hibit_toon.gdshader` e `hibit_toon_cutout.gdshader`) sem furar sombras.
+   - **Produção 360°**: todo asset precisa estar completo dos 4 lados (fundos de prédio, traseira de carro, outro lado do poste) e letreiros entram no level design sabendo que podem ser vistos por trás.
 
-4. **Modelagem e Texturização**:
-   - **Prédios brasileiros urbanos**: tijolo gasto, reboco manchado de chuva, telhado de zinco ondulado, marquise, portão de rolo, letreiros pixel art legíveis e fios aéreos entre postes.
-   - **Veículos anos 90**: Chevrolet Corsa B e Fiat Uno Mille com silhueta curva/característica, caixas de roda recortadas, pintura gasta com sujeira subindo da base e ferrugem.
-   - **Personagens humanos (regra obrigatória)**: usar sempre **base humana low-poly pronta com rig e animações** (Quaternius / Mixamo / CC0) e vestir/texturizar no Blender (nunca gerar humanos por script Python de esferas/cubos):
-     - **Roderick**: cabelo castanho médio repartido ao meio até a nuca, jaqueta grafite aberta sobre camisa preta, **scanner azul-ciano brilhante no antebraço direito**, calça cargo com joelheiras, mochila cáqui arredondada com duas fivelas, pé-de-cabra na mão direita e lanterna na esquerda.
-     - **Loren**: óculos de armação escura, cabelo castanho comprido ondulado, jaqueta verde-oliva aberta sobre camiseta preta, **dois frascos azul-ciano brilhantes no cinto**, calça cargo marrom-escura, botas e mochila marrom.
-     - **Traje Ácido (`acid_suit.png`)**: capa amarela suja com capuz, máscara de gás com visor duplo, luvas e botas escuras.
-   - **Densidade de rua**: calçadas com placas de concreto e meio-fio, bueiros, sacos de lixo, condensadoras de ar-condicionado na parede, placa torta e tufos de mato nas rachaduras.
+4. **Personagens, Esqueleto Compartilhado e Animações**:
+   - **Rig único**: jogador e NPCs compartilham o **mesmo esqueleto e as mesmas proporções** (requisito número um para animações pareadas). Corpo base modular low-poly (**~2 a 5 mil triângulos**, texturas a `64 px/m` com `Nearest Mipmap` e pintura hi-bit) com cabeças, cabelos, roupas e acessórios trocáveis.
+   - **Animação sempre fluida** (como no Valheim), sem trava ou opção de 12 FPS.
+   - **Camadas no Godot (`AnimationTree`)**:
+     - `BlendSpace1D` para locomoção (`idle` -> `walk` -> `run` -> `sprint`) dentro de `AnimationNodeStateMachine` (normal, agachado, no ar, ataque, carregando).
+     - Nós `Blend2` com filtro de máscara de ossos só no tronco ou no braço (atirar, carregar, lanterna sobre qualquer locomoção).
+   - **Lanterna estável na corrida**: pose assada no Blender (`tools/blender/build_characters_rigged.py`) via IK no braço esquerdo (Empty filho da raiz acompanhando o corpo sem torção do tronco) + Track To no pulso + Bake Action com Visual Keying (`lantern_idle`, `lantern_walk`, `lantern_run`, `lantern_sprint`, com leve balanço extra na corrida explosiva). No Godot, entra no `Blend2` filtrado nos ossos do braço esquerdo com `SpotLight3D` presa direto em `hand_l`.
+   - **Sistema de itens por categoria e IK**: `peso (kg)`, `categoria` (`pequeno` 1 mão, `grande` 2 mãos na frente, `acima da cabeça` abaixo de peso limite), `arremessavel`/`carregavel` e dois `Marker3D` de pega (mão esquerda e direita) conduzidos por IK de dois ossos.
+   - **Animações pareadas com NPCs** (carregar no ombro e apoiar/andar juntos): duas animações feitas juntas no Blender com mesmo número de quadros, ponto de sincronização e alinhamento exato do NPC no início.
+   - **Origem**: Mixamo (retarget via `BoneMap` + `SkeletonProfileHumanoid`) e bibliotecas CC0 como base; animações específicas (ombro, apoiar colega, acima da cabeça, braço da lanterna) ajustadas/assadas no Blender.
 
 ## Regras Técnicas de Consistência
 
-- Toda textura 3D deve usar `TEXTURE_FILTER_NEAREST` (sem borrão linear).
-- Todos os `.glb` exportam com `export_yup=True`, pivô no chão (`y = 0`) e texturas embutidas preservadas pelo carregador da cena.
-- Evitar modelos com cor chapada sem variação: sempre incluir granulação, desgaste, manchas de umidade ou ferrugem compatíveis com o clima de chuva.
+- Toda textura 3D deve usar `filter_nearest_mipmap` com `mipmaps/generate=true` e densidade de **`64 px/m`**.
+- **Proibido estilo voxel/Minecraft**: nada de grades `16x16` ou blocos `4x4` aleatórios. Texturas pintadas no estilo hi-bit com gradientes suaves, sujeira orgânica, musgo, rachaduras e desgaste real.
+- Todos os `.glb` exportam com `export_yup=True`, pivô no chão (`y = 0`), acabamento completo dos 4 lados e texturas embutidas preservadas.

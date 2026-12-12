@@ -1,8 +1,10 @@
 import bpy
 import math
 import os
+import sys
 
-OUT_DIR = "/Users/rodrigo/.gemini/antigravity/scratch/city-hell-3d-pixel/assets/models"
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+OUT_DIR = os.path.join(ROOT, "assets", "models")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 
@@ -55,6 +57,11 @@ def add_sphere(name, radius, loc, mat, scale=(1.0, 1.0, 1.0), sub=2):
 
 
 def export_all(filename):
+    if filename in ("building_farmacia.glb", "building_mercado.glb"):
+        sys.path.insert(0, os.path.dirname(__file__))
+        from build_hollow_buildings import process_loaded_scene
+        kind = "farmacia" if filename == "building_farmacia.glb" else "mercado"
+        process_loaded_scene(kind, export=False, render=False)
     bpy.ops.object.select_all(action="SELECT")
     path = os.path.join(OUT_DIR, filename)
     bpy.ops.export_scene.gltf(

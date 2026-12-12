@@ -1,0 +1,708 @@
+{
+ "front": "+Z no Godot (-Y no Blender)",
+ "scale": "1 unidade = 1 m",
+ "pivot": "centro X/Z no chao",
+ "texel_density_px_per_m": 64,
+ "bases": [
+  {
+   "name": "res_casa_simples_empena",
+   "group": "casa",
+   "title": "Casa simples de duas aguas com varanda",
+   "lod0_tris": 324,
+   "lod0_bytes": 38208,
+   "size_m": {
+    "x": 8.65,
+    "y": 4.9,
+    "z": 11.5
+   },
+   "sides_with_elements": {
+    "F": 3,
+    "B": 2,
+    "L": 1,
+    "R": 2
+   },
+   "lod1_tris": 124,
+   "lod1_bytes": 23496
+  },
+  {
+   "name": "res_casa_l_quatro_aguas",
+   "group": "casa",
+   "title": "Casa em L com varanda na reentrancia e telhado de quatro aguas",
+   "lod0_tris": 440,
+   "lod0_bytes": 42828,
+   "size_m": {
+    "x": 11.9,
+    "y": 4.53,
+    "z": 10.75
+   },
+   "sides_with_elements": {
+    "F": 4,
+    "B": 3,
+    "L": 2,
+    "R": 3
+   },
+   "lod1_tris": 148,
+   "lod1_bytes": 21208
+  },
+  {
+   "name": "res_periferia_tijolo_laje",
+   "group": "casa",
+   "title": "Casa de periferia em tijolo aparente com laje, caixa d'agua e ferragem",
+   "lod0_tris": 936,
+   "lod0_bytes": 76308,
+   "size_m": {
+    "x": 6.58,
+    "y": 4.94,
+    "z": 10.58
+   },
+   "sides_with_elements": {
+    "F": 3,
+    "B": 2,
+    "L": 2,
+    "R": 2
+   },
+   "lod1_tris": 220,
+   "lod1_bytes": 24776
+  },
+  {
+   "name": "res_casa_madeira_palafita",
+   "group": "casa",
+   "title": "Casa de madeira sobre pilotis com escada e deck frontal",
+   "lod0_tris": 1130,
+   "lod0_bytes": 93652,
+   "size_m": {
+    "x": 8.7,
+    "y": 5.25,
+    "z": 10.4
+   },
+   "sides_with_elements": {
+    "F": 3,
+    "B": 2,
+    "L": 2,
+    "R": 2
+   },
+   "lod1_tris": 238,
+   "lod1_bytes": 26260
+  },
+  {
+   "name": "res_casa_edicula_zinco",
+   "group": "casa",
+   "title": "Casa com edicula de zinco e quintal com area de servico",
+   "lod0_tris": 888,
+   "lod0_bytes": 83084,
+   "size_m": {
+    "x": 10.68,
+    "y": 4.65,
+    "z": 17.59
+   },
+   "sides_with_elements": {
+    "F": 4,
+    "B": 4,
+    "L": 4,
+    "R": 2
+   },
+   "lod1_tris": 294,
+   "lod1_bytes": 40480
+  },
+  {
+   "name": "res_casa_laje_ferragem",
+   "group": "casa",
+   "title": "Casa de laje com segundo pavimento inacabado e ferragem de espera",
+   "lod0_tris": 1322,
+   "lod0_bytes": 102280,
+   "size_m": {
+    "x": 7.63,
+    "y": 6.9,
+    "z": 9.58
+   },
+   "sides_with_elements": {
+    "F": 3,
+    "B": 2,
+    "L": 4,
+    "R": 1
+   },
+   "lod1_tris": 396,
+   "lod1_bytes": 36500
+  },
+  {
+   "name": "res_casa_esquina_muro_alto",
+   "group": "casa",
+   "title": "Casa de esquina com muro alto, portao de garagem e guarita",
+   "lod0_tris": 1452,
+   "lod0_bytes": 116788,
+   "size_m": {
+    "x": 14.2,
+    "y": 4.8,
+    "z": 14.68
+   },
+   "sides_with_elements": {
+    "F": 4,
+    "B": 3,
+    "L": 3,
+    "R": 3
+   },
+   "lod1_tris": 224,
+   "lod1_bytes": 30384
+  },
+  {
+   "name": "res_casa_carport",
+   "group": "casa",
+   "title": "Casa com garagem aberta (carport) de laje e jardim frontal",
+   "lod0_tris": 472,
+   "lod0_bytes": 48980,
+   "size_m": {
+    "x": 16.34,
+    "y": 4.28,
+    "z": 11.7
+   },
+   "sides_with_elements": {
+    "F": 3,
+    "B": 2,
+    "L": 2,
+    "R": 2
+   },
+   "lod1_tris": 262,
+   "lod1_bytes": 34476
+  },
+  {
+   "name": "res_casa_estreita_quintal",
+   "group": "casa",
+   "title": "Casa estreita com platibanda, fundos livres e varal",
+   "lod0_tris": 1356,
+   "lod0_bytes": 115436,
+   "size_m": {
+    "x": 5.6,
+    "y": 5.09,
+    "z": 19.79
+   },
+   "sides_with_elements": {
+    "F": 3,
+    "B": 3,
+    "L": 3,
+    "R": 2
+   },
+   "lod1_tris": 448,
+   "lod1_bytes": 51352
+  },
+  {
+   "name": "res_casa_tabua_zinco",
+   "group": "casa",
+   "title": "Casa de tabua e zinco com caixa d'agua elevada",
+   "lod0_tris": 380,
+   "lod0_bytes": 42696,
+   "size_m": {
+    "x": 7.81,
+    "y": 3.46,
+    "z": 7.35
+   },
+   "sides_with_elements": {
+    "F": 2,
+    "B": 1,
+    "L": 1,
+    "R": 1
+   },
+   "lod1_tris": 184,
+   "lod1_bytes": 27368
+  },
+  {
+   "name": "res_sobrado_empena_sacada",
+   "group": "sobrado",
+   "title": "Sobrado de empena frontal com garagem e sacada",
+   "lod0_tris": 1142,
+   "lod0_bytes": 96092,
+   "size_m": {
+    "x": 8.3,
+    "y": 8.06,
+    "z": 12.85
+   },
+   "sides_with_elements": {
+    "F": 6,
+    "B": 5,
+    "L": 5,
+    "R": 5
+   },
+   "lod1_tris": 128,
+   "lod1_bytes": 23604
+  },
+  {
+   "name": "res_sobrado_quatro_aguas_corrida",
+   "group": "sobrado",
+   "title": "Sobrado de quatro aguas com sacada corrida sobre pilares",
+   "lod0_tris": 1992,
+   "lod0_bytes": 153320,
+   "size_m": {
+    "x": 10.66,
+    "y": 8.25,
+    "z": 10.95
+   },
+   "sides_with_elements": {
+    "F": 7,
+    "B": 6,
+    "L": 3,
+    "R": 4
+   },
+   "lod1_tris": 252,
+   "lod1_bytes": 29440
+  },
+  {
+   "name": "res_sobrado_estreito_platibanda",
+   "group": "sobrado",
+   "title": "Sobrado estreito com fachada de platibanda e garagem",
+   "lod0_tris": 1434,
+   "lod0_bytes": 116188,
+   "size_m": {
+    "x": 5.48,
+    "y": 9.1,
+    "z": 15.35
+   },
+   "sides_with_elements": {
+    "F": 5,
+    "B": 3,
+    "L": 6,
+    "R": 6
+   },
+   "lod1_tris": 332,
+   "lod1_bytes": 38424
+  },
+  {
+   "name": "res_sobrado_escada_externa",
+   "group": "sobrado",
+   "title": "Sobrado com escada externa lateral e quarto de aluguel",
+   "lod0_tris": 1020,
+   "lod0_bytes": 85380,
+   "size_m": {
+    "x": 7.35,
+    "y": 7.71,
+    "z": 10.25
+   },
+   "sides_with_elements": {
+    "F": 4,
+    "B": 4,
+    "L": 4,
+    "R": 4
+   },
+   "lod1_tris": 310,
+   "lod1_bytes": 35032
+  },
+  {
+   "name": "res_sobrado_recuado_jardim",
+   "group": "sobrado",
+   "title": "Sobrado recuado com jardim frontal, gradil e fundos livres",
+   "lod0_tris": 2654,
+   "lod0_bytes": 209384,
+   "size_m": {
+    "x": 11.4,
+    "y": 7.6,
+    "z": 19.83
+   },
+   "sides_with_elements": {
+    "F": 8,
+    "B": 6,
+    "L": 7,
+    "R": 7
+   },
+   "lod1_tris": 578,
+   "lod1_bytes": 62064
+  },
+  {
+   "name": "res_geminada_par",
+   "group": "geminada",
+   "title": "Casas geminadas em par espelhado com muro baixo e portao individual",
+   "lod0_tris": 770,
+   "lod0_bytes": 72512,
+   "size_m": {
+    "x": 11.96,
+    "y": 4.28,
+    "z": 12.75
+   },
+   "sides_with_elements": {
+    "F": 6,
+    "B": 4,
+    "L": 3,
+    "R": 3
+   },
+   "lod1_tris": 282,
+   "lod1_bytes": 37864
+  },
+  {
+   "name": "res_geminada_fileira4",
+   "group": "geminada",
+   "title": "Fileira de quatro casas com alturas e coberturas alternadas",
+   "lod0_tris": 704,
+   "lod0_bytes": 61756,
+   "size_m": {
+    "x": 17.18,
+    "y": 4.01,
+    "z": 9.2
+   },
+   "sides_with_elements": {
+    "F": 12,
+    "B": 4,
+    "L": 2,
+    "R": 2
+   },
+   "lod1_tris": 304,
+   "lod1_bytes": 34024
+  },
+  {
+   "name": "res_vila_corredor",
+   "group": "geminada",
+   "title": "Vila com dois blocos de casas voltadas para um corredor interno",
+   "lod0_tris": 1164,
+   "lod0_bytes": 97964,
+   "size_m": {
+    "x": 13.5,
+    "y": 3.71,
+    "z": 12.5
+   },
+   "sides_with_elements": {
+    "F": 3,
+    "B": 3,
+    "L": 9,
+    "R": 9
+   },
+   "lod1_tris": 296,
+   "lod1_bytes": 35520
+  },
+  {
+   "name": "res_kitnets_fileira",
+   "group": "geminada",
+   "title": "Fileira de kitnets com galeria coberta e caixas d'agua",
+   "lod0_tris": 956,
+   "lod0_bytes": 86508,
+   "size_m": {
+    "x": 18.6,
+    "y": 5.14,
+    "z": 6.1
+   },
+   "sides_with_elements": {
+    "F": 18,
+    "B": 6,
+    "L": 1,
+    "R": 1
+   },
+   "lod1_tris": 512,
+   "lod1_bytes": 54300
+  },
+  {
+   "name": "res_geminada_sobrados_par",
+   "group": "geminada",
+   "title": "Par de sobrados geminados com empenas em M e sacadas espelhadas",
+   "lod0_tris": 1494,
+   "lod0_bytes": 120628,
+   "size_m": {
+    "x": 11.4,
+    "y": 7.65,
+    "z": 11.35
+   },
+   "sides_with_elements": {
+    "F": 10,
+    "B": 4,
+    "L": 4,
+    "R": 4
+   },
+   "lod1_tris": 226,
+   "lod1_bytes": 28932
+  },
+  {
+   "name": "res_apto_4_pilotis",
+   "group": "apartamento",
+   "title": "Predio de 4 andares sobre pilotis com sacadas e cobertura de caixas d'agua",
+   "lod0_tris": 2512,
+   "lod0_bytes": 187356,
+   "size_m": {
+    "x": 17.26,
+    "y": 17.44,
+    "z": 13.43
+   },
+   "sides_with_elements": {
+    "F": 21,
+    "B": 21,
+    "L": 13,
+    "R": 13
+   },
+   "lod1_tris": 930,
+   "lod1_bytes": 76848
+  },
+  {
+   "name": "res_apto_3_escada_externa",
+   "group": "apartamento",
+   "title": "Predio de 3 andares com galeria de acesso e torre de escada externa",
+   "lod0_tris": 5184,
+   "lod0_bytes": 376280,
+   "size_m": {
+    "x": 17.68,
+    "y": 9.96,
+    "z": 10.88
+   },
+   "sides_with_elements": {
+    "F": 28,
+    "B": 27,
+    "L": 10,
+    "R": 6
+   },
+   "lod1_tris": 330,
+   "lod1_bytes": 36260
+  },
+  {
+   "name": "res_apto_6_sacadas",
+   "group": "apartamento",
+   "title": "Predio de 6 andares com sacadas empilhadas, maquinas e caixas d'agua",
+   "lod0_tris": 4822,
+   "lod0_bytes": 352464,
+   "size_m": {
+    "x": 12.58,
+    "y": 24.6,
+    "z": 15.53
+   },
+   "sides_with_elements": {
+    "F": 29,
+    "B": 22,
+    "L": 17,
+    "R": 17
+   },
+   "lod1_tris": 972,
+   "lod1_bytes": 82180
+  },
+  {
+   "name": "res_apto_cohab_bloco",
+   "group": "apartamento",
+   "title": "Bloco habitacional longo de 5 andares com tres torres de escada",
+   "lod0_tris": 4144,
+   "lod0_bytes": 300648,
+   "size_m": {
+    "x": 30.7,
+    "y": 16.26,
+    "z": 12.28
+   },
+   "sides_with_elements": {
+    "F": 53,
+    "B": 53,
+    "L": 25,
+    "R": 25
+   },
+   "lod1_tris": 400,
+   "lod1_bytes": 38332
+  },
+  {
+   "name": "res_apto_torre_8",
+   "group": "apartamento",
+   "title": "Torre residencial de 8 andares com coroamento recuado e varandas de canto",
+   "lod0_tris": 3238,
+   "lod0_bytes": 240680,
+   "size_m": {
+    "x": 11.26,
+    "y": 30.3,
+    "z": 12.75
+   },
+   "sides_with_elements": {
+    "F": 17,
+    "B": 11,
+    "L": 10,
+    "R": 10
+   },
+   "lod1_tris": 680,
+   "lod1_bytes": 60552
+  },
+  {
+   "name": "res_cortico_patio",
+   "group": "apartamento",
+   "title": "Cortico antigo de 3 andares em volta de patio interno com galerias",
+   "lod0_tris": 4390,
+   "lod0_bytes": 322016,
+   "size_m": {
+    "x": 14.7,
+    "y": 10.16,
+    "z": 14.8
+   },
+   "sides_with_elements": {
+    "F": 23,
+    "B": 23,
+    "L": 12,
+    "R": 12
+   },
+   "lod1_tris": 530,
+   "lod1_bytes": 48184
+  },
+  {
+   "name": "res_mansao_portico_colunas",
+   "group": "mansao",
+   "title": "Mansao classica com portico de colunas, frontao e alas laterais",
+   "lod0_tris": 1346,
+   "lod0_bytes": 106400,
+   "size_m": {
+    "x": 31.0,
+    "y": 10.0,
+    "z": 17.05
+   },
+   "sides_with_elements": {
+    "F": 15,
+    "B": 14,
+    "L": 3,
+    "R": 3
+   },
+   "lod1_tris": 470,
+   "lod1_bytes": 44416
+  },
+  {
+   "name": "res_mansao_moderna_cubica",
+   "group": "mansao",
+   "title": "Mansao moderna de volumes cubicos com balanco, vidro, deck e piscina",
+   "lod0_tris": 1038,
+   "lod0_bytes": 92224,
+   "size_m": {
+    "x": 27.06,
+    "y": 7.27,
+    "z": 25.23
+   },
+   "sides_with_elements": {
+    "F": 4,
+    "B": 4,
+    "L": 3,
+    "R": 2
+   },
+   "lod1_tris": 316,
+   "lod1_bytes": 40436
+  },
+  {
+   "name": "res_mansao_colonial_terrea",
+   "group": "mansao",
+   "title": "Casa colonial terrea em U com varanda de pilares e patio frontal",
+   "lod0_tris": 942,
+   "lod0_bytes": 80476,
+   "size_m": {
+    "x": 21.0,
+    "y": 6.2,
+    "z": 14.0
+   },
+   "sides_with_elements": {
+    "F": 7,
+    "B": 5,
+    "L": 3,
+    "R": 3
+   },
+   "lod1_tris": 224,
+   "lod1_bytes": 28624
+  },
+  {
+   "name": "res_mansao_chateau_torre",
+   "group": "mansao",
+   "title": "Mansao estilo chateau com torre redonda, mansardas e telhado ingreme",
+   "lod0_tris": 1366,
+   "lod0_bytes": 108396,
+   "size_m": {
+    "x": 16.65,
+    "y": 13.8,
+    "z": 13.15
+   },
+   "sides_with_elements": {
+    "F": 11,
+    "B": 12,
+    "L": 6,
+    "R": 7
+   },
+   "lod1_tris": 318,
+   "lod1_bytes": 33920
+  },
+  {
+   "name": "res_chacara_varanda",
+   "group": "chacara",
+   "title": "Casa de chacara de madeira com varanda, poco, arvores e cerca de arame",
+   "lod0_tris": 2098,
+   "lod0_bytes": 171996,
+   "size_m": {
+    "x": 24.08,
+    "y": 6.15,
+    "z": 25.19
+   },
+   "sides_with_elements": {
+    "F": 5,
+    "B": 4,
+    "L": 4,
+    "R": 4
+   },
+   "lod1_tris": 1178,
+   "lod1_bytes": 105548
+  },
+  {
+   "name": "res_casa_condominio_alto_padrao",
+   "group": "mansao",
+   "title": "Casa de alto padrao em condominio com garagem dupla, gradil e jardim",
+   "lod0_tris": 5528,
+   "lod0_bytes": 410444,
+   "size_m": {
+    "x": 20.3,
+    "y": 7.3,
+    "z": 21.65
+   },
+   "sides_with_elements": {
+    "F": 8,
+    "B": 4,
+    "L": 4,
+    "R": 4
+   },
+   "lod1_tris": 796,
+   "lod1_bytes": 75968
+  },
+  {
+   "name": "res_casa_abandonada",
+   "group": "abandonada",
+   "title": "Casa abandonada e queimada com telhado parcialmente caido e janelas tapadas",
+   "lod0_tris": 692,
+   "lod0_bytes": 59252,
+   "size_m": {
+    "x": 10.08,
+    "y": 4.75,
+    "z": 11.71
+   },
+   "sides_with_elements": {
+    "F": 5,
+    "B": 1,
+    "L": 2,
+    "R": 2
+   },
+   "lod1_tris": 620,
+   "lod1_bytes": 55272
+  },
+  {
+   "name": "res_casa_gradil_area_servico",
+   "group": "quintal",
+   "title": "Casa de telhado de uma agua com gradil, area de servico coberta e fundos livres",
+   "lod0_tris": 4630,
+   "lod0_bytes": 348764,
+   "size_m": {
+    "x": 13.21,
+    "y": 4.06,
+    "z": 21.85
+   },
+   "sides_with_elements": {
+    "F": 4,
+    "B": 3,
+    "L": 3,
+    "R": 2
+   },
+   "lod1_tris": 746,
+   "lod1_bytes": 74824
+  },
+  {
+   "name": "res_casa_quintal_fundo_livre",
+   "group": "quintal",
+   "title": "Casa recuada em lote comprido com horta, galinheiro e fundos livres",
+   "lod0_tris": 1748,
+   "lod0_bytes": 145720,
+   "size_m": {
+    "x": 12.08,
+    "y": 5.51,
+    "z": 31.99
+   },
+   "sides_with_elements": {
+    "F": 4,
+    "B": 4,
+    "L": 4,
+    "R": 4
+   },
+   "lod1_tris": 1034,
+   "lod1_bytes": 94068
+  }
+ ]
+}

@@ -4,6 +4,7 @@ import math
 import os
 import bpy
 import numpy as np
+import sys
 
 OUT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "assets", "models"))
 os.makedirs(OUT, exist_ok=True)
@@ -103,6 +104,10 @@ def cube_uv_all():
 
 
 def export_glb(filename):
+    if filename == "building_oficina.glb":
+        sys.path.insert(0, os.path.dirname(__file__))
+        from build_hollow_buildings import process_loaded_scene
+        process_loaded_scene("oficina", export=False, render=False)
     cube_uv_all()
     bpy.ops.object.select_all(action="DESELECT")
     for ob in bpy.context.scene.objects:

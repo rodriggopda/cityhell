@@ -1,0 +1,66 @@
+{
+  "name": "CITY HELL Paleta Oficial Hi-Bit",
+  "version": 1,
+  "texel_density_px_per_m": 64,
+  "max_white_srgb": 184,
+  "colors": {
+    "night_ink": "#18202c",
+    "asphalt_dark": "#232a34",
+    "asphalt_mid": "#313a45",
+    "asphalt_light": "#444f5b",
+    "asphalt_patch": "#28303b",
+    "lane_paint": "#9da3a6",
+
+    "concrete_shadow": "#3c434a",
+    "concrete_mid": "#5c646b",
+    "concrete_light": "#7c8388",
+    "concrete_warm": "#8f8c82",
+    "curb_wear": "#6d706e",
+
+    "plaster_cream_shadow": "#7a796e",
+    "plaster_cream_mid": "#9f9d8e",
+    "plaster_cream_light": "#b5b2a0",
+    "plaster_yellow_mid": "#a6976c",
+    "plaster_yellow_light": "#b8a97d",
+    "plaster_rose_mid": "#8c6966",
+    "plaster_teal_trim": "#2f5954",
+    "plaster_teal_dark": "#1f3d3b",
+
+    "brick_mortar": "#66625a",
+    "brick_dark": "#57322a",
+    "brick_mid": "#754336",
+    "brick_light": "#8f5644",
+
+    "tile_grout": "#5b6969",
+    "tile_mid": "#8fa3a0",
+    "tile_light": "#a7b8b3",
+    "floor_grout": "#4e5252",
+    "floor_tile_mid": "#7d827e",
+    "floor_tile_light": "#949791",
+
+    "metal_dark": "#2b333d",
+    "metal_mid": "#4c5763",
+    "metal_light": "#707c87",
+    "rust_dark": "#4d2719",
+    "rust_mid": "#783c22",
+    "rust_light": "#9c572d",
+
+    "glass_deep": "#1d313d",
+    "glass_mid": "#335361",
+    "glass_glint": "#6d919c",
+
+    "wood_dark": "#38251a",
+    "wood_mid": "#573b29",
+    "wood_light": "#78543b",
+
+    "foliage_dark": "#1f3622",
+    "foliage_mid": "#365732",
+    "foliage_light": "#577a42",
+
+    "sign_red": "#8f322c",
+    "car_white": "#b3b0a4",
+    "car_silver": "#858c91",
+    "car_blue": "#263859",
+    "car_red": "#752620"
+  }
+}
