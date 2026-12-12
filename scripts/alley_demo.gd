@@ -9,6 +9,7 @@ const RES_LEVELS := {
 const HIBIT_SHADER := preload("res://shaders/hibit_toon.gdshader")
 const HIBIT_CUTOUT_SHADER := preload("res://shaders/hibit_toon_cutout.gdshader")
 # Sibipiruna: copa 28% menor e tom dessaturado para combinar com a paleta noturna
+const CITY_SCENE := "res://scenes/world/city_static.tscn"
 const TREE_SCALE := 0.72
 const TREE_TINT := Color(0.70, 0.78, 0.72)
 
@@ -53,12 +54,17 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	rain_rng.seed = 42
 
-	vp = SubViewport.new()
+	# O SubViewport e o mundo vem da main.tscn (editavel no editor); cria so se nao existirem
+	vp = get_node_or_null("Viewport") as SubViewport
+	if vp == null:
+		vp = SubViewport.new()
+		vp.name = "Viewport"
 	vp.size = RES_LEVELS[res_level]
 	vp.handle_input_locally = true
 	vp.audio_listener_enable_3d = true
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	add_child(vp)
+	if vp.get_parent() == null:
+		add_child(vp)
 
 	display_rect = TextureRect.new()
 	display_rect.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -85,9 +91,12 @@ func _ready() -> void:
 	hd_overlay.material = hd_mat
 	add_child(hd_overlay)
 
-	var world := Node3D.new()
+	var world := vp.get_node_or_null("World") as Node3D
+	if world == null:
+		world = Node3D.new()
+		world.name = "World"
+		vp.add_child(world)
 	world_root = world
-	vp.add_child(world)
 	day_cycle = DayNightCycle.new()
 	day_cycle.post_mat = post_mat
 	day_cycle.paused = true
@@ -607,146 +616,74 @@ func update_thunder(delta: float) -> void:
 
 
 func build_street_scene(world: Node3D) -> void:
-	var mat_brick := pixel_mat(mat_tex("res://assets/textures/materials/tijolo.png", "res://assets/textures/brick_wall.png"), Vector3(0.5, 0.5, 0.5), 0.88, 0.0, Color(0.76, 0.72, 0.70))
-	var mat_roof := pixel_mat(mat_tex("res://assets/textures/materials/metal_pintado.png", "res://assets/textures/metal_dumpster.png"), Vector3(0.5, 0.5, 0.5), 0.74, 0.2, Color(0.52, 0.56, 0.60))
-	var mat_pole := pixel_mat("", Vector3.ONE, 0.62, 0.3, Color(0.28, 0.30, 0.34))
-	var mat_dumpster := pixel_mat(mat_tex("res://assets/textures/materials/metal_pintado.png", "res://assets/textures/metal_dumpster.png"), Vector3(0.5, 0.5, 0.5), 0.68, 0.3)
+	# O cenario (predios, ruas, postes, arvores, caixas, veiculos, props e luzes) vem de scenes/world/city_static.tscn.
+	# Aqui fica so a ligacao com a logica: ciclo dia/noite, interiores, sons, NPCs e itens.
+	var city := world.get_node_or_null("City") as Node3D
+	if city == null:
+		city = (load(CITY_SCENE) as PackedScene).instantiate() as Node3D
+		city.name = "City"
+		world.add_child(city)
 
-	# Bairro completo de 10 ruas + Praca Central + predios nos dois lados + skyline 360 graus
+	# Area do bairro (so consulta de nome de rua; a geometria ja esta na cena)
 	neighborhood = NeighborhoodBuilder.new()
 	neighborhood.name = "Neighborhood"
 	world.add_child(neighborhood)
-	neighborhood.build(self, world, day_cycle)
 
-	# 0) DELEGACIA DE POLICIA (exterior .glb + interior acessivel com cutaway)
-	var del_ext: Array[Node3D] = []
-	var del_glb := place_glb_node(world, "res://assets/models/building_delegacia.glb", Vector3(-19.0, 0.22, -9.4), 0.0, mat_tex("res://assets/textures/materials/reboco_pintado.png", "res://assets/textures/plaster_wall.png"), Vector3(0.45, 0.45, 0.45))
-	if del_glb != null:
-		del_ext.append(del_glb)
-	else:
-		var del_fb := Node3D.new()
-		world.add_child(del_fb)
-		var mat_del := pixel_mat(mat_tex("res://assets/textures/materials/reboco_pintado.png", "res://assets/textures/plaster_wall.png"), Vector3(0.45, 0.45, 0.45), 0.85, 0.0, Color(0.56, 0.60, 0.66))
-		var mat_stripe := pixel_mat("", Vector3.ONE, 0.75, 0.0, Color(0.12, 0.22, 0.46))
-		add_static_box(del_fb, Vector3(9.4, 5.0, 6.4), Vector3(-19.0, 2.72, -9.4), mat_del, false)
-		add_static_box(del_fb, Vector3(9.5, 0.55, 0.12), Vector3(-19.0, 3.25, -6.16), mat_stripe, false)
-		add_static_box(del_fb, Vector3(2.4, 2.6, 0.16), Vector3(-19.0, 1.52, -6.16), pixel_mat("", Vector3.ONE, 0.4, 0.0, Color(0.10, 0.14, 0.20)), false)
-		del_ext.append(del_fb)
-		var del_sign := add_sign(world, "res://assets/textures/sign_delegacia.png", Vector2(4.6, 0.92), Vector3(-19.0, 4.35, -6.08), Color(0.45, 0.75, 1.0), 0.58)
-		if del_sign != null:
-			del_ext.append(del_sign)
+	# Luzes marcadas no cenario entram no ciclo dia/noite
+	if day_cycle != null:
+		for n in _collect_group(city, "day_lamp"):
+			day_cycle.register_lamp_light(n as Light3D, (n as Light3D).light_energy)
+		for n in _collect_group(city, "day_shop"):
+			day_cycle.register_shop_light(n as OmniLight3D, (n as OmniLight3D).light_energy)
+		# Skyline: materiais compartilhados marcados no cenario
+		day_cycle.skyline_mid_mat = unlit_flat_mat(Color(0.08, 0.15, 0.28)) # mantido como antes (nao aparece em nenhuma malha)
+		day_cycle.skyline_far_mat = _group_material(city, "sky_far") as StandardMaterial3D
+		day_cycle.skyline_win_mat = _group_material(city, "sky_win") as StandardMaterial3D
+
+	# Interiores: fachadas do cenario + letreiros que ficaram no cenario
+	var del_ext: Array[Node3D] = [city.get_node("building_delegacia") as Node3D]
 	interiors.register_building("delegacia", "Delegacia (1º DP)", Vector3(-19.0, 0.22, -9.4), Vector3(9.4, 5.0, 6.4), -19.0, 1.9, "hinge", del_ext)
-	add_light(world, Vector3(-19.0, 3.4, -5.2), Color(0.28, 0.58, 1.0), 4.6, 12.5, "shop")
 
-	# 1) FARMACIA (.glb + interior acessivel com cutaway)
-	var far_ext: Array[Node3D] = []
-	var far_glb := place_glb_node(world, "res://assets/models/building_farmacia.glb", Vector3(-8.8, 0.22, -9.2), 0.0, mat_tex("res://assets/textures/materials/reboco_pintado.png", "res://assets/textures/plaster_wall.png"), Vector3(0.95, 0.95, 0.95))
-	if far_glb != null:
-		far_ext.append(far_glb)
-	else:
-		var far_fb := Node3D.new()
-		world.add_child(far_fb)
-		add_static_box(far_fb, Vector3(8.0, 4.2, 6.0), Vector3(-8.8, 2.32, -9.2), mat_brick, false)
-		far_ext.append(far_fb)
-		# Sem o .glb a placa nao existe: so o fallback cria o letreiro (o .glb ja traz a placa fisica)
-		var far_sign := add_sign(world, "res://assets/textures/sign_farmacia.png", Vector2(4.4, 0.9), Vector3(-8.8, 3.65, -5.82), Color(0.95, 0.90, 0.78), 0.38)
-		if far_sign != null:
-			far_ext.append(far_sign)
+	var far_ext: Array[Node3D] = [city.get_node("building_farmacia") as Node3D]
 	interiors.register_building("farmacia", "Farmácia Central", Vector3(-8.8, 0.22, -9.2), Vector3(8.0, 4.2, 6.0), -7.5, 1.8, "shutter", far_ext)
-	# Luz quente de fachada e rua: ilumina a calcada e a vitrine sem banhar o interior de ciano
-	add_light(world, Vector3(-8.8, 2.5, -5.2), Color(1.0, 0.78, 0.44), 3.4, 9.5, "shop")
 
-	# 2) MINI MERCADO (.glb + interior acessivel com cutaway)
-	var mer_ext: Array[Node3D] = []
-	var mer_glb := place_glb_node(world, "res://assets/models/building_mercado.glb", Vector3(0.8, 0.22, -9.4), 0.0, mat_tex("res://assets/textures/materials/tijolo.png", "res://assets/textures/brick_wall.png"), Vector3(1.05, 1.05, 1.05))
-	if mer_glb != null:
-		mer_ext.append(mer_glb)
-	else:
-		var mer_fb := Node3D.new()
-		world.add_child(mer_fb)
-		add_static_box(mer_fb, Vector3(9.0, 4.6, 6.2), Vector3(0.8, 2.52, -9.4), mat_brick, false)
-		mer_ext.append(mer_fb)
-	if mer_glb != null:
-		FacadeDressing.dress_mercado(mer_glb)
-		var wash := FacadeDressing.add_lamp_wash(world, Vector3(-3.0, 4.6, -2.0), Vector3(0.0, 1.2, -6.2))
-		day_cycle.register_lamp_light(wash, wash.light_energy)
-	var mer_sign := add_sign(world, "res://assets/textures/sign_mercado.png", Vector2(4.8, 0.95), Vector3(0.8, 3.85, -5.92), Color(1.0, 0.86, 0.62), 0.22)
+	var mer_ext: Array[Node3D] = [city.get_node("building_mercado") as Node3D]
+	var mer_sign := _find_mesh_near(city, Vector3(0.8, 3.85, -5.92))
 	if mer_sign != null:
 		mer_ext.append(mer_sign)
+	add_hum(world, Vector3(0.8, 3.85, -5.92) + Vector3(0.0, 0.0, 0.4))
 	interiors.register_building("mercado", "Mini Mercado", Vector3(0.8, 0.22, -9.4), Vector3(9.0, 4.6, 6.2), 0.8, 1.9, "hinge", mer_ext)
-	add_light(world, Vector3(0.8, 2.6, -5.3), Color(1.0, 0.72, 0.34), 5.4, 12.0, "shop")
 
-	# 3) OFICINA MARCOS (.glb + interior acessivel com porta de aco)
-	var ofi_ext: Array[Node3D] = []
-	var ofi_glb := place_glb_node(world, "res://assets/models/building_oficina.glb", Vector3(10.6, 0.22, -9.4), 0.0)
-	if ofi_glb != null:
-		ofi_ext.append(ofi_glb)
-	else:
-		var ofi_fb := Node3D.new()
-		world.add_child(ofi_fb)
-		add_static_box(ofi_fb, Vector3(8.5, 4.6, 6.2), Vector3(10.6, 2.52, -9.4), mat_brick, false)
-		add_static_box(ofi_fb, Vector3(8.8, 0.35, 6.5), Vector3(10.6, 4.75, -9.4), mat_roof, false)
-		ofi_ext.append(ofi_fb)
-	var ofi_sign := add_sign(world, "res://assets/textures/sign_oficina.png", Vector2(4.4, 0.88), Vector3(10.6, 4.10, -6.18), Color(1.0, 0.68, 0.30), 0.60)
+	var ofi_ext: Array[Node3D] = [city.get_node("building_oficina") as Node3D]
+	var ofi_sign := _find_mesh_near(city, Vector3(10.6, 4.10, -6.18))
 	if ofi_sign != null:
 		ofi_ext.append(ofi_sign)
+	add_hum(world, Vector3(10.6, 4.10, -6.18) + Vector3(0.0, 0.0, 0.4))
 	interiors.register_building("oficina", "Oficina Marcos", Vector3(10.6, 0.22, -9.4), Vector3(8.5, 4.6, 6.2), 10.6, 3.0, "shutter", ofi_ext)
-	add_light(world, Vector3(10.6, 2.8, -5.4), Color(1.0, 0.66, 0.28), 4.6, 11.0, "shop")
 
-	# Veiculos definitivos (Gol, Uno, Kombi e Moto via VehicleSpawner) na Av. Central e na baia da Oficina Marcos
-	place_pack_vehicle(world, "gol", Vector3(4.2, 0.0, -1.05), PI, "branco", "batido", true, 11, 12.0)
-	place_pack_vehicle(world, "uno", Vector3(10.2, 0.0, -1.05), PI, "prata", "enferrujado", false, 12, 12.0)
-	place_pack_vehicle(world, "moto", Vector3(-7.6, 0.0, -1.05), PI + 0.28, "vermelho", "inteiro", false, 13, 8.0)
-	place_pack_vehicle(world, "kombi", Vector3(-13.8, 0.0, 4.6), 0.08, "azul", "abandonado", false, 14, 15.0)
-
-	# Baia da Oficina Marcos: Uno e moto estacionados na calcada, fora do vao da porta de aco, para a desmontagem
-	place_pack_vehicle(world, "uno", Vector3(13.7, 0.22, -4.4), 0.0, "vermelho", "batido", false, 15, 12.0)
-	place_pack_vehicle(world, "moto", Vector3(9.5, 0.22, -3.3), 0.15, "prata", "enferrujado", false, 16, 8.0)
-
-	# Arvores Sibipiruna (.glb com textura de folhagem pixel art)
-	# Cada arvore procura um ponto livre longe dos postes e caixas (copa nao atravessa poste)
-	var tree_avoid: Array = [Vector3(-13.0, 0, -2.5), Vector3(-3.2, 0, -2.5), Vector3(8.2, 0, -2.5), Vector3(-5.1, 0, -2.8), Vector3(-1.4, 0, -1.6), Vector3(2.2, 0, -3.5), Vector3(2.9, 0, -3.7), Vector3(8.8, 0, -4.2), Vector3(-10.8, 0, -2.3), Vector3(9.5, 0, -3.3)]
-	for tpos0 in [Vector3(-4.2, 0.22, -3.2), Vector3(6.6, 0.22, -3.2), Vector3(11.5, 0.22, 8.2)]:
-		var tpos: Vector3 = neighborhood.clear_tree_spot(tpos0, tree_avoid)
-		if not place_glb(world, "res://assets/models/tree_sibipiruna.glb", tpos, tpos.x * 0.4, Vector3(0.6, 3.0, 0.6), mat_tex("res://assets/textures/materials/vegetacao.png", "res://assets/textures/foliage_pixel.png"), Vector3(0.9, 0.9, 0.9)):
-			add_tree_3d(world, tpos)
-
-	# Postes urbanos (.glb) com luz quente de sodio (luminaria virada para a rua em +Z) + fios aereos
-	var pole_xs := [-13.0, -3.2, 8.2]
-	for lx in pole_xs:
-		if not place_glb(world, "res://assets/models/street_lamp.glb", Vector3(lx, 0.22, -2.5), -PI * 0.5, Vector3(0.35, 4.8, 0.35), mat_tex("res://assets/textures/materials/reboco_pintado.png", "res://assets/textures/plaster_wall.png"), Vector3(0.8, 0.8, 0.8)):
-			add_static_box(world, Vector3(0.18, 4.8, 0.18), Vector3(lx, 2.5, -2.5), mat_pole, true)
-			add_static_box(world, Vector3(0.14, 0.14, 1.1), Vector3(lx, 4.85, -2.0), mat_pole, false)
-			add_static_box(world, Vector3(0.38, 0.18, 0.55), Vector3(lx, 4.78, -1.55), emissive_mat(Color(1.0, 0.80, 0.42), 3.6), false)
-		add_light(world, Vector3(lx, 4.6, -1.2), Color(1.0, 0.64, 0.24), 9.6, 17.5, "lamp")
+	# Sons dos postes (o hum e audio, nao fica na cena)
+	for lx in [-13.0, -3.2, 8.2]:
 		add_hum(world, Vector3(lx, 4.6, -1.8))
-	var mat_wire := pixel_mat("", Vector3.ONE, 0.9, 0.0, Color(0.05, 0.06, 0.07))
-	for i in range(pole_xs.size() - 1):
-		for wz in [-2.85, -2.5, -2.15]:
-			add_wire_span(world, Vector3(pole_xs[i], 4.65, wz), Vector3(pole_xs[i + 1], 4.65, wz), 0.42, mat_wire)
 
-	# Cacamba e props urbanos na Av. Central (chafariz e bancos principais agora ficam na Praca da Matriz)
-	if place_movable_glb(world, "res://assets/models/dumpster.glb", Vector3(-13.8, 0.22, -4.6), 0.0, Vector3(1.5, 1.2, 1.0), 65.0, false, "Caçamba", mat_tex("res://assets/textures/materials/metal_pintado.png", "res://assets/textures/metal_dumpster.png"), Vector3(0.9, 0.9, 0.9), Color.WHITE, 8, Color(0.24, 0.34, 0.28)) == null:
-		add_static_box(world, Vector3(1.5, 1.2, 1.0), Vector3(-13.8, 0.82, -4.6), mat_dumpster, true)
-	place_movable_glb(world, "res://assets/models/park_bench.glb", Vector3(-1.8, 0.22, 7.2), PI, Vector3(1.75, 0.78, 0.68), 28.0, false, "Banco", mat_tex("res://assets/textures/materials/metal_pintado.png", "res://assets/textures/metal_grime.png"), Vector3(1.0, 1.0, 1.0), Color.WHITE, 6, Color(0.42, 0.30, 0.20))
-	place_movable_glb(world, "res://assets/models/plaza_bin.glb", Vector3(-3.3, 0.22, 7.1), PI, Vector3(0.62, 0.98, 0.58), 11.0, true, "Lixeira", mat_tex("res://assets/textures/materials/metal_pintado.png", "res://assets/textures/metal_grime.png"), Vector3(1.1, 1.1, 1.1), Color.WHITE, 3, Color(0.28, 0.32, 0.36))
-	place_movable_glb(world, "res://assets/models/plaza_bin.glb", Vector3(-5.1, 0.22, -2.8), 0.0, Vector3(0.62, 0.98, 0.58), 11.0, true, "Lixeira", mat_tex("res://assets/textures/materials/metal_pintado.png", "res://assets/textures/metal_grime.png"), Vector3(1.1, 1.1, 1.1), Color.WHITE, 3, Color(0.28, 0.32, 0.36))
-	place_movable_glb(world, "res://assets/models/trash_bags.glb", Vector3(-12.2, 0.22, -5.2), 0.4, Vector3(0.75, 0.48, 0.55), 4.5, true, "Saco de Lixo", "", Vector3.ONE, Color.WHITE, 1, Color(0.14, 0.15, 0.18))
-	place_movable_glb(world, "res://assets/models/trash_bags.glb", Vector3(5.8, 0.22, -5.5), -0.8, Vector3(0.75, 0.48, 0.55), 4.5, true, "Saco de Lixo", "", Vector3.ONE, Color.WHITE, 1, Color(0.14, 0.15, 0.18))
-	# Itens interativos e quebraveis na rua e calcada (caixotes e galoes texturizados, sem caixa laranja placeholder)
-	add_movable_box_prop(world, Vector3(2.2, 0.22, -3.5), Vector3(0.56, 0.46, 0.44), 6.0, "Caixote", Color(0.46, 0.34, 0.22), mat_tex("res://assets/textures/materials/reboco_pintado.png", "res://assets/textures/plaster_wall.png"), 2)
-	add_movable_box_prop(world, Vector3(2.9, 0.22, -3.7), Vector3(0.50, 0.42, 0.40), 5.0, "Caixote", Color(0.42, 0.30, 0.20), mat_tex("res://assets/textures/materials/reboco_pintado.png", "res://assets/textures/plaster_wall.png"), 2)
-	add_movable_box_prop(world, Vector3(8.8, 0.22, -4.2), Vector3(0.34, 0.52, 0.28), 7.5, "Galão", Color(0.62, 0.20, 0.16), mat_tex("res://assets/textures/materials/metal_pintado.png", "res://assets/textures/metal_grime.png"), 3)
-	place_movable_glb(world, "res://assets/models/trash_bags.glb", Vector3(-1.4, 0.0, -1.6), 0.7, Vector3(0.75, 0.48, 0.55), 4.5, true, "Saco de Lixo", "", Vector3.ONE, Color.WHITE, 1, Color(0.14, 0.15, 0.18))
-	add_movable_box_prop(world, Vector3(-2.8, 0.22, 6.4), Vector3(0.48, 0.38, 0.42), 5.5, "Caixa", Color(0.38, 0.40, 0.44), mat_tex("res://assets/textures/materials/metal_pintado.png", "res://assets/textures/metal_dumpster.png"), 2)
-	place_glb(world, "res://assets/models/ac_unit.glb", Vector3(-5.8, 3.1, -6.15), 0.0)
-	place_glb(world, "res://assets/models/ac_unit.glb", Vector3(4.2, 3.2, -6.22), 0.0)
-	place_glb(world, "res://assets/models/street_sign_bent.glb", Vector3(-10.8, 0.22, -2.3), 0.2, Vector3(0.25, 2.2, 0.25))
+	# Loren e o civil: pessoas com meta carry_mode na cena; so tocam a animacao aqui
+	for npc in _collect_group(city, "carryable_npc"):
+		var ap := (npc as Node).find_child("AnimationPlayer", true, false) as AnimationPlayer
+		if ap == null:
+			continue
+		if String(npc.get_meta("carry_mode", "injured")) == "corpse":
+			if ap.has_animation("death"):
+				ap.play("death")
+				ap.seek(ap.get_animation("death").length, true)
+				ap.pause()
+		elif ap.has_animation("idle"):
+			ap.play("idle")
 
-	# Loren na calcada em frente a Farmacia (rigada em idle)
-	place_carryable_npc(world, "res://assets/models/loren.glb", Vector3(-6.0, 0.22, -4.4), 0.35, "Loren", "injured")
-	# Civil inconsciente na calcada da Delegacia (modelo provisorio escurecido, troque o glb quando houver um civil)
-	place_carryable_npc(world, "res://assets/models/roderick_v4.glb", Vector3(-16.4, 0.22, -4.3), 0.5, "Corpo", "corpse", Color(0.62, 0.68, 0.66))
+	# Traje acido junto a Delegacia (criaturas com IA sao instanciadas em spawn_street_enemies)
+	var acid := city.get_node_or_null("acid_suit")
+	if acid != null:
+		var acid_ap := acid.find_child("AnimationPlayer", true, false) as AnimationPlayer
+		if acid_ap != null and acid_ap.has_animation("idle"):
+			acid_ap.play("idle")
 
 	# Itens coletaveis da Demo Av. Parana (ItemSpawner: brilho emissivo no Inibidor + coleta com [E])
 	ItemSpawner.spawn(world, "inhibitor", Vector3(-7.0, 0.22, -4.8), 0.35)
@@ -755,14 +692,36 @@ func build_street_scene(world: Node3D) -> void:
 	ItemSpawner.spawn(world, "crowbar", Vector3(7.4, 0.22, -4.8), -0.40)
 	ItemSpawner.spawn(world, "moto_parts", Vector3(8.5, 0.22, -3.5), 0.25)
 
-	# Traje acido junto a Delegacia (criaturas com IA sao instanciadas em spawn_street_enemies)
-	place_character_glb(world, "res://assets/models/acid_suit.glb", Vector3(-17.8, 0.22, -4.1), 0.25, "idle")
 
-	# Muro baixo + grade de ferro do kit modular delimitando o patio lateral da Oficina Marcos
-	if neighborhood != null:
-		for mx in [16.0, 18.0]:
-			neighborhood.place_modular_lod(world, "low_wall_2m", Vector3(mx, 0.22, -6.1), 0.0, Vector3.ONE, 32.0)
-			neighborhood.place_modular_lod(world, "iron_fence_2m", Vector3(mx, 1.12, -6.1), 0.0, Vector3.ONE, 32.0)
+# Coleta (recursiva) dos nos marcados com um grupo persistente dentro de uma raiz
+func _collect_group(root: Node, group_name: String) -> Array:
+	var found: Array = []
+	if root.is_in_group(group_name):
+		found.append(root)
+	for c in root.get_children():
+		found.append_array(_collect_group(c, group_name))
+	return found
+
+
+# Primeiro material encontrado em um grupo de malhas (materiais sao compartilhados no cenario)
+func _group_material(root: Node, group_name: String) -> Material:
+	for n in _collect_group(root, group_name):
+		var mi := n as MeshInstance3D
+		if mi != null and mi.mesh != null and mi.mesh.get_surface_count() > 0:
+			return mi.get_active_material(0)
+	return null
+
+
+# Malha do cenario mais proxima de uma posicao (usado para letreiros sem nome)
+func _find_mesh_near(root: Node, pos: Vector3) -> Node3D:
+	var best: Node3D = null
+	var best_d := 0.06
+	for c in root.find_children("*", "MeshInstance3D", true, false):
+		var d := (c as Node3D).position.distance_to(pos)
+		if d < best_d:
+			best_d = d
+			best = c as Node3D
+	return best
 
 
 func build_skyline_backdrop(world: Node3D) -> void:

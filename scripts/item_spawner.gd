@@ -22,6 +22,18 @@ static var shared := {}
 static func spawn(parent: Node, id: String, pos: Vector3, rot_y: float = 0.0) -> Area3D:
 	var cfg: Dictionary = ITEMS.get(id, ITEMS["crowbar"])
 	var file_stem: String = cfg["file"]
+	# Cena editavel em scenes/props/item_<id>.tscn (pode ser editada no editor); sem ela, usa o codigo abaixo.
+	var prefab_path := "res://scenes/props/item_%s.tscn" % id
+	if ResourceLoader.exists(prefab_path):
+		var prefab := load(prefab_path) as PackedScene
+		var placed := prefab.instantiate() as Area3D
+		placed.position = pos
+		placed.rotation.y = rot_y
+		placed.add_to_group("pickup_item")
+		placed.set_meta("item_id", id)
+		placed.set_meta("item_label", String(cfg["label"]))
+		parent.add_child(placed)
+		return placed
 	var area := Area3D.new()
 	area.name = "Item_%s" % id
 	area.position = pos

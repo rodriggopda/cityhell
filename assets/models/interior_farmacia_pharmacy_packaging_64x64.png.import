@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2nfj6gosbjqh"
-path="res://.godot/imported/interior_farmacia_pharmacy_packaging_64x64.png-baa1ee17490deee4792d43f0762e6a89.ctex"
+path.s3tc="res://.godot/imported/interior_farmacia_pharmacy_packaging_64x64.png-baa1ee17490deee4792d43f0762e6a89.s3tc.ctex"
+path.etc2="res://.godot/imported/interior_farmacia_pharmacy_packaging_64x64.png-baa1ee17490deee4792d43f0762e6a89.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "3da2d5303b30e5344e15b95f9e409266"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/interior_farmacia_pharmacy_packaging_64x64.png"
-dest_files=["res://.godot/imported/interior_farmacia_pharmacy_packaging_64x64.png-baa1ee17490deee4792d43f0762e6a89.ctex"]
+dest_files=["res://.godot/imported/interior_farmacia_pharmacy_packaging_64x64.png-baa1ee17490deee4792d43f0762e6a89.s3tc.ctex", "res://.godot/imported/interior_farmacia_pharmacy_packaging_64x64.png-baa1ee17490deee4792d43f0762e6a89.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -43,4 +45,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

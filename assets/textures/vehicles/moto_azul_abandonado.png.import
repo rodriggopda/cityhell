@@ -3,19 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5rmxb5op77ua"
-path="res://.godot/imported/moto_azul_abandonado.png-709ad1e357bdf4bd143ca2b3323000e8.ctex"
+path.s3tc="res://.godot/imported/moto_azul_abandonado.png-709ad1e357bdf4bd143ca2b3323000e8.s3tc.ctex"
+path.etc2="res://.godot/imported/moto_azul_abandonado.png-709ad1e357bdf4bd143ca2b3323000e8.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/vehicles/moto_azul_abandonado.png"
-dest_files=["res://.godot/imported/moto_azul_abandonado.png-709ad1e357bdf4bd143ca2b3323000e8.ctex"]
+dest_files=["res://.godot/imported/moto_azul_abandonado.png-709ad1e357bdf4bd143ca2b3323000e8.s3tc.ctex", "res://.godot/imported/moto_azul_abandonado.png-709ad1e357bdf4bd143ca2b3323000e8.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

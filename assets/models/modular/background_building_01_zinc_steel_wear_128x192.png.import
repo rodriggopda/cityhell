@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ivrbpiotausa"
-path="res://.godot/imported/background_building_01_zinc_steel_wear_128x192.png-eb2a6b7f2dd36c3900b9a64df9ad3d16.ctex"
+path.s3tc="res://.godot/imported/background_building_01_zinc_steel_wear_128x192.png-eb2a6b7f2dd36c3900b9a64df9ad3d16.s3tc.ctex"
+path.etc2="res://.godot/imported/background_building_01_zinc_steel_wear_128x192.png-eb2a6b7f2dd36c3900b9a64df9ad3d16.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "287ffda22309bbc8e2ff5e16686c027b"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/modular/background_building_01_zinc_steel_wear_128x192.png"
-dest_files=["res://.godot/imported/background_building_01_zinc_steel_wear_128x192.png-eb2a6b7f2dd36c3900b9a64df9ad3d16.ctex"]
+dest_files=["res://.godot/imported/background_building_01_zinc_steel_wear_128x192.png-eb2a6b7f2dd36c3900b9a64df9ad3d16.s3tc.ctex", "res://.godot/imported/background_building_01_zinc_steel_wear_128x192.png-eb2a6b7f2dd36c3900b9a64df9ad3d16.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -43,4 +45,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

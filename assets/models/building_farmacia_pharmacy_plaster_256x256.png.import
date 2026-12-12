@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c8gy26qmayj6d"
-path="res://.godot/imported/building_farmacia_pharmacy_plaster_256x256.png-1f16a848ce948cb5a02db2327b89f83a.ctex"
+path.s3tc="res://.godot/imported/building_farmacia_pharmacy_plaster_256x256.png-1f16a848ce948cb5a02db2327b89f83a.s3tc.ctex"
+path.etc2="res://.godot/imported/building_farmacia_pharmacy_plaster_256x256.png-1f16a848ce948cb5a02db2327b89f83a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f24bb2750316b819cd87436a0127ef8e"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/building_farmacia_pharmacy_plaster_256x256.png"
-dest_files=["res://.godot/imported/building_farmacia_pharmacy_plaster_256x256.png-1f16a848ce948cb5a02db2327b89f83a.ctex"]
+dest_files=["res://.godot/imported/building_farmacia_pharmacy_plaster_256x256.png-1f16a848ce948cb5a02db2327b89f83a.s3tc.ctex", "res://.godot/imported/building_farmacia_pharmacy_plaster_256x256.png-1f16a848ce948cb5a02db2327b89f83a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -43,4 +45,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
